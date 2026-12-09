@@ -40,31 +40,40 @@ function buildTimeline(root) {
   return tl;
 }
 
+const pad = (n) => String(n).padStart(2, '0');
+
 export default function HowItWorks({ steps }) {
   const root = useRef(null);
-  const [step, setStep] = useState(-1);
+  const [step, setStep] = useState(0);
+  const [pinned, setPinned] = useState(false);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    // Wide screens: the diagram stays put while the five steps scroll past it;
-    // each step plays its part of the machine.
-    mm.add('(min-width: 60rem) and (prefers-reduced-motion: no-preference)', () => {
+    // Wide screens: the section holds still on one screen, the machine in the
+    // middle; scrolling plays it through, and each step slides in beside it.
+    mm.add('(min-width: 60rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)', () => {
+      setPinned(true);
       const tl = buildTimeline(root.current);
-      root.current.querySelectorAll('.step').forEach((el, i) => {
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 62%',
-          end: 'bottom 62%',
-          onToggle: (self) => {
-            if (!self.isActive) return;
-            setStep(i);
-            tl.tweenTo(i + 1, { duration: 1.4, ease: 'power2.inOut' });
-          },
-        });
+      const fill = root.current.querySelector('.rail-fill');
+      let current = 0;
+      ScrollTrigger.create({
+        trigger: root.current,
+        start: 'top top',
+        end: () => `+=${window.innerHeight * 3.5}`,
+        pin: true,
+        scrub: 0.8,
+        animation: tl,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          gsap.set(fill, { scaleX: self.progress });
+          const i = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
+          if (i !== current) { current = i; setStep(i); }
+        },
       });
+      return () => setPinned(false);
     });
-    // Narrow screens: no pinning; the diagram plays its loop while it is on screen.
-    mm.add('(max-width: 59.99rem) and (prefers-reduced-motion: no-preference)', () => {
+    // Everywhere else: no pinning; the machine plays its loop while it is on screen.
+    mm.add('(max-width: 59.99rem) and (prefers-reduced-motion: no-preference), (max-height: 39.99rem) and (prefers-reduced-motion: no-preference)', () => {
       const tl = buildTimeline(root.current);
       tl.duration(9).repeat(-1).repeatDelay(1.2);
       ScrollTrigger.create({
@@ -75,26 +84,46 @@ export default function HowItWorks({ steps }) {
       });
     });
     return () => mm.revert();
-  }, { scope: root });
+  }, { scope: root, dependencies: [steps.length] });
 
   return (
-    <section id="werking" className="how" ref={root} aria-labelledby="how-title">
-      <div className="container how-grid">
-        <div className="how-text">
+    <section id="werking" className={`how${pinned ? ' how--pinned' : ''}`} ref={root} aria-labelledby="how-title">
+      <div className="container how-stage">
+        <div className="how-head">
           <h2 id="how-title">Hoe werkt het?</h2>
-          <p className="lead">Vijf stappen, ongeveer 40 seconden. Je team komt er niet aan te pas.</p>
-          <ol className="steps">
-            {steps.map((s, i) => (
-              <li key={s.title} className={`step${i === step ? ' is-active' : ''}`}>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
+          <p className="lead">Vijf stappen, ongeveer 40 seconden.</p>
         </div>
+
+        <p className="how-count" aria-hidden="true">
+          <span className="how-count-now">{pad(step + 1)}</span>
+          <span className="how-count-of">/ {pad(steps.length)}</span>
+        </p>
+
         <figure className="machine">
           <MachineSvg />
         </figure>
+
+        <ol className="steps">
+          {steps.map((s, i) => (
+            <li
+              key={s.title}
+              className={`step${i === step ? ' is-active' : ''}${i < step ? ' is-past' : ''}`}
+              aria-current={pinned && i === step ? 'step' : undefined}
+            >
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="rail" aria-hidden="true">
+          <div className="rail-track"><div className="rail-fill" /></div>
+          <ol className="rail-labels">
+            {steps.map((s, i) => (
+              <li key={s.title} className={i <= step ? 'is-on' : undefined}>{s.title}</li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

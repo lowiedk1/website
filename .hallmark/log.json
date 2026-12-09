@@ -1,5 +1,34 @@
 [
  {
+  "shape": "Photographic",
+  "theme": "refract",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "Poster",
+  "nav": "floating pill",
+  "footer": "mast",
+  "imagery": "full-bleed photographs + labelled diagram",
+  "photos": [],
+  "entry": "studio photo edge to edge",
+  "fingerprint": "refract-glass-noon-cinema",
+  "sections": [
+   "hero poster",
+   "pinned machine",
+   "full-bleed video",
+   "strip",
+   "sun figure + spec cells",
+   "centred faq",
+   "full-bleed close"
+  ],
+  "signature": "window light falling across the studio photo",
+  "waived": [
+   "80",
+   "77"
+  ],
+  "prompt": "self-service UV-C yoga mat cleaner for studios, full-bleed cinema layout",
+  "date": "2026-12-09",
+  "mode": "build"
+ },
+ {
   "shape": "Conversational FAQ",
   "theme": "refract",
   "axes": "light/grotesk-sans/cool",
