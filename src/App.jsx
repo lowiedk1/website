@@ -3,6 +3,7 @@ import AnimatedContent from './components/AnimatedContent/AnimatedContent.jsx';
 import CountUp from './components/CountUp/CountUp.jsx';
 import Faq from './components/Faq/Faq.jsx';
 import HowItWorks from './components/Machine/HowItWorks.jsx';
+import StudioVideo from './components/StudioVideo/StudioVideo.jsx';
 import { BRAND, CONTACT, STEPS, FEATURES, BENEFITS, SPECS, FAQ } from './content.js';
 
 const demoHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Gratis demo ${BRAND}`)}`;
@@ -20,21 +21,12 @@ function HeroVisual() {
   return (
     <div className="hero-visual">
       <div className="hv-card">
-        <span className="placeholder-tag">[PRODUCTFOTO]</span>
-        <div className="hv-machine">
-          <div className="hv-mat" />
-          <div className="hv-body">
-            <div className="hv-slot" />
-            <div className="hv-row">
-              <div className="hv-uv" />
-              <div className="hv-ui">
-                <div className="hv-screen"><span /></div>
-                <div className="hv-terminal" />
-              </div>
-            </div>
-            <div className="hv-tray"><div className="hv-roll" /></div>
-          </div>
-        </div>
+        <StudioVideo
+          className="hv-video"
+          src="/media/studio.mp4"
+          poster="/media/studio-poster.jpg"
+          label="Een studiolid schuift haar mat in de machine en neemt hem daarna opgerold mee uit de bak."
+        />
       </div>
     </div>
   );
@@ -108,16 +100,6 @@ export default function App() {
 
         {/* HOW IT WORKS (pinned scroll animation) */}
         <HowItWorks steps={STEPS} />
-
-        <section className="container video-section">
-          <AnimatedContent distance={50}>
-            <div className="video-placeholder">
-              <span className="play" aria-hidden="true" />
-              <span className="placeholder-tag">[VIDEO]</span>
-              <p>Zo werkt het in een echte studio</p>
-            </div>
-          </AnimatedContent>
-        </section>
 
         {/* FEATURES */}
         <section className="features container">
