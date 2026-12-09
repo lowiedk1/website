@@ -75,36 +75,26 @@ export default function App() {
                 <div key={f.title} className="fact">
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
-                  {f.source && (
-                    <p className="fact-source">
-                      <a href={f.source.href} target="_blank" rel="noopener noreferrer">{f.source.label}</a>
-                    </p>
-                  )}
                 </div>
               ))}
             </Reveal>
-            <h3 className="compare-title">Spray en doek naast {BRAND}</h3>
-            <Reveal>
-              <table className="compare">
-                <caption className="visually-hidden">Spray en doek naast {BRAND}</caption>
-                <thead>
-                  <tr>
-                    <td />
-                    <th scope="col">{WHY.spray}</th>
-                    <th scope="col" className="is-ours">{BRAND}</th>
-                  </tr>
-                </thead>
-                <tbody>
+            <div className="versus">
+              <figure className="versus-photo">
+                <img src="/media/studio-member.webp" width="1600" height="900" loading="lazy" alt="Een sporter schuift haar opgerolde yogamat in de machine in een pilatesstudio." />
+              </figure>
+              <div className="versus-card">
+                <h3 className="versus-title">Spray en doek naast {BRAND}</h3>
+                <Reveal className="versus-list" stagger={0.06}>
                   {WHY.rows.map(([label, spray, ours]) => (
-                    <tr key={label}>
-                      <th scope="row">{label}</th>
-                      <td data-label={WHY.spray}>{spray}</td>
-                      <td data-label={BRAND} className="is-ours">{ours}</td>
-                    </tr>
+                    <div key={label} className="versus-row">
+                      <span className="versus-label">{label}</span>
+                      <del className="versus-old"><span className="visually-hidden">{WHY.spray}: </span>{spray}</del>
+                      <span className="versus-new"><span className="visually-hidden">{BRAND}: </span>{ours}</span>
+                    </div>
                   ))}
-                </tbody>
-              </table>
-            </Reveal>
+                </Reveal>
+              </div>
+            </div>
           </div>
         </section>
 

@@ -20,7 +20,7 @@ export const STEPS = [
 
 // Why a mat needs more than a spray. General facts about mats and UV-C only:
 // no percentages and no claims about this machine's own lab results until there
-// is a test report. Every study the page leans on carries its source.
+// is a test report. Keep the source of every study in a comment here.
 export const WHY = {
   title: 'Je leden wassen hun kleding na elke les. Hun mat bijna nooit.',
   text: 'Terwijl net die mat al het zweet en huidvet opvangt.',
@@ -31,11 +31,9 @@ export const WHY = {
     },
     {
       title: 'Spray is vaak niet meer dan water',
+      // Source (not shown on the page, at the user's request): SFU Undergraduate Research Journal,
+      // https://sfusurj.journals.publicknowledgeproject.org/index.php/journal/article/download/153/67/1339
       text: 'In een kleine labotest werkte een ‘natuurlijke’ yogamatspray niet beter dan gewoon water.',
-      source: {
-        label: 'Bron: SFU Undergraduate Research Journal',
-        href: 'https://sfusurj.journals.publicknowledgeproject.org/index.php/journal/article/download/153/67/1339',
-      },
     },
     {
       title: 'UV-C pakt aan wat je niet ziet',
