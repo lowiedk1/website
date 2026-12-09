@@ -152,7 +152,7 @@ export default function App() {
               <li><a href="#contact">Demo</a></li>
             </ul>
             <p className="footer-note">
-              {BRAND} is een selfservice-matreiniger voor yoga- en pilatesstudio&apos;s, ontwikkeld door {CONTACT.name} in {CONTACT.city}.
+              {BRAND} is een selfservice-matreiniger voor yoga- en pilatesstudio&apos;s, ontwikkeld door Lowie de Keyser, Noah De Meyer en Nicolas De Meyer, drie jonge, ondernemende studenten uit Gent.
               We zitten in de lanceringsfase. © 2026 {BRAND}.
             </p>
           </div>
