@@ -18,13 +18,20 @@ export const STEPS = [
   { title: 'Opgerold klaar', text: 'De mat komt droog en opgerold uit de bak onderaan.' },
 ];
 
-export const REASONS = [
-  { title: 'Je team hoeft niets te doen', text: 'Je leden reinigen hun eigen mat, na de les.' },
-  { title: 'Beide kanten in één beurt', text: 'Borstels en UV-C, in ongeveer 40 seconden.' },
-  { title: 'Niets nat, niets bij te vullen', text: 'Geen water, geen zeep, geen chemicaliën.' },
-  { title: 'Veilig voor iedereen', text: 'De UV-C-kamer is gesloten en de lampen gaan uit zodra de machine opengaat.' },
-  { title: 'Zacht voor je matten', text: 'Zachter dan chemische sprays, zodat matten langer meegaan.' },
-];
+// Why a quick spray is not enough: spray and cloth beside the machine.
+// Kept to what the machine does; no lab figures until there is a test report.
+export const WHY = {
+  title: 'Waarom spray niet genoeg is.',
+  text: 'Een mat neemt bij elke les zweet en huidvet op, aan beide kanten. Een snelle spraybeurt pakt dat maar half aan.',
+  spray: 'Spray en doek',
+  rows: [
+    ['Kanten', 'Vaak alleen de bovenkant', 'Beide kanten in één beurt'],
+    ['Grondigheid', 'Hangt af van hoe goed je veegt', 'Twee borstelrollen, elke keer even grondig'],
+    ['Behandeling', 'Een vochtig doekje', 'Vier UV-C-lampen in een gesloten kamer'],
+    ['Na afloop', 'Een vochtige mat die moet drogen', 'Droog en meteen klaar'],
+    ['Je team', 'Sprays en doeken bijvullen', 'Niets: je leden doen het zelf'],
+  ],
+};
 
 export const SPECS = [
   ['Afmetingen', 'ca. 85 × 61 × 115 cm'],

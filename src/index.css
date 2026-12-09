@@ -4,6 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, three full-bleed photographs could read as a lifestyle page; the pinned machine in the centre keeps it about the product */
 /* Hallmark · waive 80 · a labelled cutaway of the machine's rollers, brushes and UV-C chamber · no photograph of the machine's inside exists yet, the mat cleaner is in its launch phase */
 /* Hallmark · waive 77 · the questions column sits centred at 1100px between the spec cells and the closing photo · a quiet, narrow beat for reading the answers after the dense spec section, wider lines would hurt the questions' readability */
+/* Hallmark · dropped 115cm, 70cm, 8mm · the owner asked to remove the spec section; mat sizes stay in the questions, the spray comparison takes its place */
 /* Hallmark · dropped #voordelen, #faq · the five benefits now live in one section of rows and the questions moved to #vragen, the nav names it Vragen */
 /* Hallmark · reworded "een schone mat. in 40 seconden." to "een schone mat in 40 seconden." · 38iii, one heading in one weight, and the old section heads were shortened into questions a studio owner asks */
 @import url("./tokens.css");
@@ -160,41 +161,29 @@ a:not(.btn):active { color: var(--color-ink-2); }
   .showcase-plate { flex-direction: column; align-items: start; gap: var(--space-sm); padding-block: var(--section-gap-s) var(--space-xl); }
 }
 
-/* ---------- strip: five reasons side by side ---------- */
-.reasons { padding-block: var(--section-gap) var(--section-gap-s); }
-.strip { margin-top: var(--space-2xl); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap-columns); }
-.strip-item { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
-.strip-item p { margin-top: var(--space-sm); color: var(--color-ink-2); }
-@media (max-width: 75rem) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-xl); } }
-@media (max-width: 40rem) { .strip { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); } }
-
-/* ---------- a figure in sun + spec cells ---------- */
-.fit { position: relative; isolation: isolate; padding-block: var(--section-gap-s); overflow: clip; }
-.light--sun { z-index: -1; }
-.fit-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-3xl); align-items: end; }
-.figure { display: flex; align-items: baseline; gap: var(--space-xs); margin-top: var(--space-2xl); font: 300 clamp(8rem, 18vw, 17rem)/0.8 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
-.figure .unit { font-size: var(--text-section); font-variant-numeric: tabular-nums; }
-.figure-note { margin-top: var(--space-md); color: var(--color-ink-2); }
-.specs { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius-card); overflow: hidden; background: color-mix(in oklab, var(--color-light) 80%, transparent); box-shadow: var(--edge-light), var(--shadow-card); }
-.spec { padding: var(--space-lg); border-right: var(--rule-hair) solid var(--color-rule); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.spec:nth-child(3n) { border-right: 0; }
-.spec:nth-last-child(-n + 3) { border-bottom: 0; }
-.spec dt { font-size: var(--text-sm); color: var(--color-muted); }
-.spec dd { margin: var(--space-xs) 0 0; font: 400 var(--text-lg)/1.3 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
-.fine { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-md); }
-@media (max-width: 60rem) {
-  .fit-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .spec:nth-child(n) { border-right: var(--rule-hair) solid var(--color-rule); border-bottom: var(--rule-hair) solid var(--color-rule); }
-  .spec:nth-child(2n) { border-right: 0; }
-  .spec:nth-last-child(-n + 2) { border-bottom: 0; }
-}
-
+/* ---------- comparison: spray and cloth beside the machine ---------- */
+.why { padding-block: var(--section-gap) var(--section-gap-s); }
+.why-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: end; margin-bottom: var(--space-2xl); }
+.why-head .lead { color: var(--color-ink-2); }
+.compare { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.compare th, .compare td { padding: var(--space-lg); text-align: left; vertical-align: baseline; border-top: var(--rule-hair) solid var(--color-rule); }
+.compare thead td { width: 20%; }
+.compare thead th, .compare thead td { border-top: 0; padding-block: var(--space-lg) var(--space-md); }
+.compare thead th { font: 400 var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
+.compare tbody th { width: 22%; font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); padding-left: 0; }
+.compare tbody td { font-size: var(--text-lead); line-height: 1.35; color: var(--color-muted); }
+.compare .is-ours { background: var(--color-light); color: var(--color-ink); box-shadow: inset 1px 0 0 var(--color-rule), inset -1px 0 0 var(--color-rule); }
+.compare thead .is-ours { border-radius: var(--radius-card) var(--radius-card) 0 0; box-shadow: inset 1px 0 0 var(--color-rule), inset -1px 0 0 var(--color-rule), inset 0 1px 0 var(--color-rule); }
+.compare tbody tr:last-child .is-ours { border-radius: 0 0 var(--radius-card) var(--radius-card); box-shadow: inset 1px 0 0 var(--color-rule), inset -1px 0 0 var(--color-rule), inset 0 -1px 0 var(--color-rule); }
+@media (max-width: 60rem) { .why-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
 @media (max-width: 40rem) {
-  .specs { grid-template-columns: minmax(0, 1fr); }
-  .spec:nth-child(n) { border-right: 0; border-bottom: var(--rule-hair) solid var(--color-rule); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding: var(--space-md) var(--space-lg); }
-  .spec:last-child { border-bottom: 0; }
-  .spec dd { margin: 0; text-align: right; font-size: var(--text-md); }
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: 100%; }
+  .compare thead { display: none; }
+  .compare tbody tr { padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+  .compare tbody th, .compare tbody td { border-top: 0; padding: var(--space-2xs) 0; }
+  .compare tbody td { font-size: var(--text-md); }
+  .compare tbody td::before { content: attr(data-label) ": "; color: var(--color-muted); }
+  .compare .is-ours, .compare tbody tr:last-child .is-ours { background: none; box-shadow: none; border-radius: 0; }
 }
 
 /* ---------- questions: one centred column ---------- */

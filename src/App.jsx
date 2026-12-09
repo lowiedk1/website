@@ -5,7 +5,7 @@ import HowItWorks from './components/Machine/HowItWorks.jsx';
 import StudioVideo from './components/StudioVideo/StudioVideo.jsx';
 import Light from './components/Light/Light.jsx';
 import StickyBar from './components/StickyBar/StickyBar.jsx';
-import { BRAND, CONTACT, STEPS, REASONS, SPECS, FAQ, WAITLIST } from './content.js';
+import { BRAND, CONTACT, STEPS, WHY, FAQ, WAITLIST } from './content.js';
 
 const waitlistHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${WAITLIST.subject} ${BRAND}`)}`;
 const demoHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Gratis demo ${BRAND}`)}`;
@@ -21,7 +21,6 @@ function Reveal({ children, className, stagger = 0 }) {
 
 export default function App() {
   const heroStage = useRef(null);
-  const sunStage = useRef(null);
 
   return (
     <>
@@ -64,6 +63,37 @@ export default function App() {
         {/* PINNED · the machine in the middle, the steps sliding past */}
         <HowItWorks steps={STEPS} />
 
+        {/* COMPARISON · why a spray is not enough */}
+        <section className="why" aria-labelledby="why-title">
+          <div className="container">
+            <div className="why-head">
+              <h2 id="why-title">{WHY.title}</h2>
+              <p className="lead">{WHY.text}</p>
+            </div>
+            <Reveal>
+              <table className="compare">
+                <caption className="visually-hidden">Spray en doek naast {BRAND}</caption>
+                <thead>
+                  <tr>
+                    <td />
+                    <th scope="col">{WHY.spray}</th>
+                    <th scope="col" className="is-ours">{BRAND}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {WHY.rows.map(([label, spray, ours]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      <td data-label={WHY.spray}>{spray}</td>
+                      <td data-label={BRAND} className="is-ours">{ours}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Reveal>
+          </div>
+        </section>
+
         {/* SHOWCASE · the video edge to edge */}
         <section className="showcase" aria-labelledby="showcase-title">
           <div className="container showcase-plate">
@@ -76,44 +106,6 @@ export default function App() {
             poster="/media/studio-poster.jpg"
             label="Een studiolid schuift haar mat in de machine en neemt hem daarna opgerold mee uit de bak."
           />
-        </section>
-
-        {/* STRIP · five reasons side by side */}
-        <section className="reasons" aria-labelledby="reasons-title">
-          <div className="container">
-            <h2 id="reasons-title">Waarom geen sprayfles meer?</h2>
-            <Reveal className="strip" stagger={0.08}>
-              {REASONS.map((r) => (
-                <div key={r.title} className="strip-item">
-                  <h3>{r.title}</h3>
-                  <p>{r.text}</p>
-                </div>
-              ))}
-            </Reveal>
-          </div>
-        </section>
-
-        {/* A FIGURE IN SUN + SPEC CELLS · does it fit */}
-        <section className="fit" ref={sunStage} aria-labelledby="fit-title">
-          <Light reference={sunStage} mode="ground" className="light--sun" />
-          <div className="container fit-grid">
-            <div className="fit-figure">
-              <h2 id="fit-title">Past het in mijn studio?</h2>
-              <p className="figure"><span className="num">40</span><span className="unit">s</span></p>
-              <p className="figure-note">per mat, van inschuiven tot opgerold</p>
-            </div>
-            <div className="fit-body">
-              <dl className="specs">
-                {SPECS.map(([k, v]) => (
-                  <div key={k} className="spec">
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="fine">We zitten in de lanceringsfase. Specificaties kunnen nog wijzigen.</p>
-            </div>
-          </div>
         </section>
 
         {/* CONVERSATIONAL FAQ · one centred column */}
