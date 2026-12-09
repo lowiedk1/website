@@ -6,3 +6,13 @@
 - In components use `useGSAP` from `@gsap/react` (not raw `useEffect`) so animations clean up.
 - React Bits components: fetch the JS-CSS variant from `https://reactbits.dev/r/<Name>-JS-CSS.json` and write each `files[].content` to `src/components/<path>`; install any listed `dependencies` with npm.
 - Check changes with `npm run build` and `npx oxlint`.
+
+# Content rules (from the product briefing)
+
+- The site sells a self-service UV-C yoga mat cleaning machine to studio owners (Flanders first). Goal: get them to request a free, no-obligation demo.
+- All copy in Dutch (Flemish), addressing the owner as "je". Tone: calm, clear, confident, premium; never pushy or overly technical.
+- All copy lives in `src/content.js`. Brand name is the placeholder `[MERKNAAM]` (the `BRAND` constant) until the user chooses one.
+- Launch phase: never invent reviews, testimonials, customer logos, statistics, awards or certifications.
+- No medical or lab claims (e.g. "kills 99.9% of bacteria"). Call UV-C a hygienic treatment, no percentages.
+- Use placeholders like `[PRODUCTFOTO]` and `[VIDEO]` where real content is missing.
+- Facts to stick to: ~40 s per mat; 2 brush rollers + 4 UV-C lamps; dry process; ca. 85 × 61 × 115 cm; PVC/TPE/rubber mats up to 70 cm wide, 8 mm thick; 230 V; wifi or 4G; €5 per cleaning, €2 to the studio monthly, €3 to us; free placement, we deliver/install/maintain; buy or rent on request.
