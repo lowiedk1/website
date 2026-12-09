@@ -18,8 +18,8 @@ function buildTimeline(root, setStep) {
 
   // 1. pay
   tl.fromTo(q('.m-pay path'), { opacity: 0, x: -6 }, { opacity: 1, x: 0, stagger: 0.12, duration: 0.3, ease: 'power2.out' }, 0.1)
-    .to(q('.m-terminal'), { fill: '#7B3CFF', duration: 0.2 }, 0.45)
-    .to(q('.m-screen'), { fill: '#9B7BFF', duration: 0.2 }, 0.5)
+    .to(q('.m-terminal'), { fill: '#B58C63', duration: 0.2 }, 0.45)
+    .to(q('.m-screen'), { fill: '#D9BE9C', duration: 0.2 }, 0.5)
     .to(q('.m-pay path'), { opacity: 0, duration: 0.2 }, 0.8);
 
   // 2-5. the mat travels through the machine
@@ -38,14 +38,14 @@ function buildTimeline(root, setStep) {
   // 4. UV-C on, then off
   tl.to(q('.m-uv-fill'), { opacity: 0.32, duration: 0.3 }, 3)
     .to(q('.m-uv-glow'), { opacity: 1, duration: 0.3 }, 3)
-    .to(q('.m-lamp'), { fill: '#EDE5FF', duration: 0.3 }, 3)
+    .to(q('.m-lamp'), { fill: '#F3EFFA', duration: 0.3 }, 3)
     .to([q('.m-uv-fill'), q('.m-uv-glow')], { opacity: 0, duration: 0.3 }, 4.3)
-    .to(q('.m-lamp'), { fill: '#D9C8FF', duration: 0.3 }, 4.3);
+    .to(q('.m-lamp'), { fill: '#E3DCF3', duration: 0.3 }, 4.3);
 
   // 5. roll grows in the tray, from the moment the mat reaches the bottom
   const rollStart = 1 + ((MAT.endY - MAT.h - MAT.startY) / (MAT.endY - MAT.startY)) * 4;
   tl.fromTo(q('.m-roll'), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, transformOrigin: '50% 50%', duration: 5 - rollStart, ease: 'power1.out' }, rollStart);
-  tl.to(q('.m-terminal'), { fill: '#2A2C31', duration: 0.2 }, 4.6).to(q('.m-screen'), { fill: '#16171A', duration: 0.2 }, 4.6);
+  tl.to(q('.m-terminal'), { fill: '#4A463F', duration: 0.2 }, 4.6).to(q('.m-screen'), { fill: '#2B2925', duration: 0.2 }, 4.6);
 
   return tl;
 }
@@ -63,7 +63,7 @@ export default function HowItWorks({ steps }) {
         animation: tl,
         trigger: root.current,
         start: 'top top',
-        end: '+=2600',
+        end: '+=1800',
         pin: true,
         scrub: 0.8,
       });
@@ -87,8 +87,8 @@ export default function HowItWorks({ steps }) {
       <div className="container how-grid">
         <div className="how-text">
           <p className="eyebrow">Hoe het werkt</p>
-          <h2>Inschuiven, wachten, meenemen.</h2>
-          <p className="lead">Ongeveer 40 seconden per mat. Je leden doen het zelf, na de les.</p>
+          <h2>Inschuiven. Even ademen.<br /><em>Meenemen.</em></h2>
+          <p className="lead">Ongeveer 40 seconden per mat.</p>
           <ol className="steps">
             {steps.map((s, i) => (
               <li key={s.title} className={i === step ? 'is-active' : i < step ? 'is-done' : ''}>
