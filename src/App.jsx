@@ -5,8 +5,9 @@ import HowItWorks from './components/Machine/HowItWorks.jsx';
 import StudioVideo from './components/StudioVideo/StudioVideo.jsx';
 import Light from './components/Light/Light.jsx';
 import StickyBar from './components/StickyBar/StickyBar.jsx';
-import { BRAND, CONTACT, STEPS, REASONS, SPECS, FAQ } from './content.js';
+import { BRAND, CONTACT, STEPS, REASONS, SPECS, FAQ, WAITLIST } from './content.js';
 
+const waitlistHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${WAITLIST.subject} ${BRAND}`)}`;
 const demoHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Gratis demo ${BRAND}`)}`;
 
 // The page's one reveal: a short rise as a section's body enters.
@@ -50,10 +51,12 @@ export default function App() {
           </figure>
           <div className="container hero-plate">
             <h1 id="hero-title">Een schone mat in 40 seconden.</h1>
-            <p className="lead">Je leden reinigen hun mat zelf: droog, zonder chemicaliën.</p>
-            <div className="actions">
-              <a href={demoHref} className="btn">Plan een gratis demo</a>
-              <a href="#werking" className="btn btn--clear">Zo werkt het</a>
+            <div className="card hero-card">
+              <p className="lead">Je leden reinigen hun mat zelf: droog, zonder chemicaliën.</p>
+              <div className="actions">
+                <a href={demoHref} className="btn">Plan een gratis demo</a>
+                <a href="#werking" className="btn btn--clear">Zo werkt het</a>
+              </div>
             </div>
           </div>
         </section>
@@ -63,16 +66,16 @@ export default function App() {
 
         {/* SHOWCASE · the video edge to edge */}
         <section className="showcase" aria-labelledby="showcase-title">
+          <div className="container showcase-plate">
+            <h2 id="showcase-title">Hoe ziet het eruit in je studio?</h2>
+            <p className="lead">Inschuiven na de les, opgerold weer meenemen.</p>
+          </div>
           <StudioVideo
             className="showcase-video"
             src="/media/studio.mp4"
             poster="/media/studio-poster.jpg"
             label="Een studiolid schuift haar mat in de machine en neemt hem daarna opgerold mee uit de bak."
           />
-          <div className="container showcase-plate">
-            <h2 id="showcase-title">Hoe ziet het eruit in je studio?</h2>
-            <p className="lead">Inschuiven na de les, opgerold weer meenemen.</p>
-          </div>
         </section>
 
         {/* STRIP · five reasons side by side */}
@@ -121,21 +124,23 @@ export default function App() {
           </div>
         </section>
 
-        {/* CLOSE · the booking over one last photograph */}
+        {/* CLOSE · the waiting list over one last photograph */}
         <section id="contact" className="close" aria-labelledby="close-title">
           <figure className="close-photo">
             <img src="/media/studio-empty.webp" width="1280" height="720" loading="lazy" alt="De machine in een lege, zonnige yogastudio, de opvangbak leeg." />
           </figure>
           <div className="container close-plate">
-            <h2 id="close-title">Zie het in je eigen studio.</h2>
-            <p className="lead">We komen langs met een gratis demo. Vrijblijvend.</p>
-            <div className="actions">
-              <a href={demoHref} className="btn">Plan een gratis demo</a>
+            <div className="card close-card">
+              <h2 id="close-title">{WAITLIST.title}</h2>
+              <p className="lead">{WAITLIST.text}</p>
+              <div className="actions">
+                <a href={waitlistHref} className="btn">{WAITLIST.action}</a>
+              </div>
+              <ul className="contact-list">
+                <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+                <li><a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a></li>
+              </ul>
             </div>
-            <ul className="contact-list">
-              <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-              <li><a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a></li>
-            </ul>
           </div>
         </section>
       </main>

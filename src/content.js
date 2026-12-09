@@ -42,3 +42,11 @@ export const FAQ = [
   { q: 'Wat heeft mijn studio nodig?', a: 'Een beetje vloerruimte, een gewoon 230 V-stopcontact en wifi of 4G.' },
   { q: 'Wie doet het onderhoud?', a: 'Dat doen wij. Je hebt een Belgisch aanspreekpunt voor installatie, onderhoud en support.' },
 ];
+
+// Closing section: a waiting list while the machine is still in development.
+export const WAITLIST = {
+  title: 'Schrijf je in voor de wachtlijst.',
+  text: 'We zijn nog in ontwikkeling. Zodra de machine volledig op punt staat, krijg jij als eerste de kans op een uitgebreide demonstratie.',
+  action: 'Zet me op de wachtlijst',
+  subject: 'Wachtlijst',
+};
