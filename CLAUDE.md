@@ -19,3 +19,10 @@
 - Design: calm "zen pilates" look. Warm linen/oak/sage palette (CSS vars in `src/index.css`), Instrument Serif headings with italic oak accents, Inter 300 body, lots of whitespace, slow soft animations. Keep the site short.
 - Media in `public/media/`: `studio-photo.webp` (hero), `studio.mp4` + poster (insert + pick-up clips). The user's cutaway video has English text and bacteria icons that break the claim rules, so it is not used.
 - Facts to stick to: ~40 s per mat; 2 brush rollers + 4 UV-C lamps; dry process; ca. 85 × 61 × 115 cm; PVC/TPE/rubber mats up to 70 cm wide, 8 mm thick; 230 V; wifi or 4G; €5 per cleaning, €2 to the studio monthly, €3 to us; free placement, we deliver/install/maintain; buy or rent on request.
+
+# Installed design skills (.claude/skills)
+
+Third-party skills the user asked for, copied unchanged with their licences: `ui-ux-pro-max` (+ `banner-design`, `brand`, `design`, `design-system`, `slides`, `ui-styling`) from nextlevelbuilder/ui-ux-pro-max-skill (MIT), `hallmark` from nutlope/hallmark (MIT), `unslop` from heydamir/unslop (CC BY 4.0), `astryx` from meta/astryx (MIT).
+- This site keeps its own stack (React + plain CSS). Don't switch to Astryx, shadcn or Tailwind unless the user asks.
+- Hallmark and Unslop restyle a whole page: run them on this site only when the user asks for them by name. The content rules above still win over their defaults.
+- The `astryx` skill needs its CLI: `npm i -g @astryxdesign/cli` (not installed by default in cloud sessions).
