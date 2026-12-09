@@ -63,13 +63,27 @@ export default function App() {
         {/* PINNED · the machine in the middle, the steps sliding past */}
         <HowItWorks steps={STEPS} />
 
-        {/* COMPARISON · why a spray is not enough */}
+        {/* WHY · what lives on a mat, and why a spray is not enough */}
         <section className="why" aria-labelledby="why-title">
           <div className="container">
             <div className="why-head">
               <h2 id="why-title">{WHY.title}</h2>
               <p className="lead">{WHY.text}</p>
             </div>
+            <Reveal className="facts" stagger={0.08}>
+              {WHY.facts.map((f) => (
+                <div key={f.title} className="fact">
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                  {f.source && (
+                    <p className="fact-source">
+                      <a href={f.source.href} target="_blank" rel="noopener noreferrer">{f.source.label}</a>
+                    </p>
+                  )}
+                </div>
+              ))}
+            </Reveal>
+            <h3 className="compare-title">Spray en doek naast {BRAND}</h3>
             <Reveal>
               <table className="compare">
                 <caption className="visually-hidden">Spray en doek naast {BRAND}</caption>

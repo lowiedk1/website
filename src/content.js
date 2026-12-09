@@ -18,11 +18,30 @@ export const STEPS = [
   { title: 'Opgerold klaar', text: 'De mat komt droog en opgerold uit de bak onderaan.' },
 ];
 
-// Why a quick spray is not enough: spray and cloth beside the machine.
-// Kept to what the machine does; no lab figures until there is a test report.
+// Why a mat needs more than a spray. General facts about mats and UV-C only:
+// no percentages and no claims about this machine's own lab results until there
+// is a test report. Every study the page leans on carries its source.
 export const WHY = {
-  title: 'Waarom spray niet genoeg is.',
-  text: 'Een mat neemt bij elke les zweet en huidvet op, aan beide kanten. Een snelle spraybeurt pakt dat maar half aan.',
+  title: 'Je leden wassen hun kleding na elke les. Hun mat bijna nooit.',
+  text: 'Terwijl net die mat al het zweet en huidvet opvangt.',
+  facts: [
+    {
+      title: 'Er groeit meer op dan je ziet',
+      text: 'Zweet, huidvet en wat van de vloer meekomt: op een mat die niet echt gereinigd wordt, kunnen bacteriën en schimmels zich ophopen.',
+    },
+    {
+      title: 'Spray is vaak niet meer dan water',
+      text: 'In een kleine labotest werkte een ‘natuurlijke’ yogamatspray niet beter dan gewoon water.',
+      source: {
+        label: 'Bron: SFU Undergraduate Research Journal',
+        href: 'https://sfusurj.journals.publicknowledgeproject.org/index.php/journal/article/download/153/67/1339',
+      },
+    },
+    {
+      title: 'UV-C pakt aan wat je niet ziet',
+      text: 'UV-C-licht maakt bacteriën en virussen onschadelijk door hun erfelijk materiaal te beschadigen. Daarom wordt het ook in ziekenhuizen gebruikt.',
+    },
+  ],
   spray: 'Spray en doek',
   rows: [
     ['Kanten', 'Vaak alleen de bovenkant', 'Beide kanten in één beurt'],

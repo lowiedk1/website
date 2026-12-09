@@ -163,7 +163,14 @@ a:not(.btn):active { color: var(--color-ink-2); }
 
 /* ---------- comparison: spray and cloth beside the machine ---------- */
 .why { padding-block: var(--section-gap) var(--section-gap-s); }
-.why-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: end; margin-bottom: var(--space-2xl); }
+.why-head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-3xl); align-items: end; margin-bottom: var(--space-2xl); }
+.why-head h2 { max-width: 18ch; font-size: var(--text-display-s); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.fact { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+.fact p { margin-top: var(--space-sm); color: var(--color-ink-2); }
+.fact .fact-source { margin-top: var(--space-xs); font-size: var(--text-sm); }
+.fact-source a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-muted); }
+.compare-title { margin: var(--section-gap-s) 0 var(--space-md); }
 .why-head .lead { color: var(--color-ink-2); }
 .compare { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 .compare th, .compare td { padding: var(--space-lg); text-align: left; vertical-align: baseline; border-top: var(--rule-hair) solid var(--color-rule); }
@@ -175,7 +182,7 @@ a:not(.btn):active { color: var(--color-ink-2); }
 .compare .is-ours { background: var(--color-light); color: var(--color-ink); box-shadow: inset 1px 0 0 var(--color-rule), inset -1px 0 0 var(--color-rule); }
 .compare thead .is-ours { border-radius: var(--radius-card) var(--radius-card) 0 0; box-shadow: inset 1px 0 0 var(--color-rule), inset -1px 0 0 var(--color-rule), inset 0 1px 0 var(--color-rule); }
 .compare tbody tr:last-child .is-ours { border-radius: 0 0 var(--radius-card) var(--radius-card); box-shadow: inset 1px 0 0 var(--color-rule), inset -1px 0 0 var(--color-rule), inset 0 -1px 0 var(--color-rule); }
-@media (max-width: 60rem) { .why-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
+@media (max-width: 60rem) { .why-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } .facts { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); } }
 @media (max-width: 40rem) {
   .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: 100%; }
   .compare thead { display: none; }
