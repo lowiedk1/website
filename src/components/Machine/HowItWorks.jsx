@@ -6,23 +6,17 @@ import MachineSvg, { MAT } from './MachineSvg.jsx';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// One timeline, 5 units long: one unit per step.
-function buildTimeline(root, setStep) {
+// One timeline, five units: one per step. Colour changes are opacity on overlays,
+// so every colour stays a token in the stylesheet.
+function buildTimeline(root) {
   const q = gsap.utils.selector(root);
-  const tl = gsap.timeline({
-    defaults: { ease: 'none' },
-    onUpdate() {
-      setStep(Math.min(4, Math.floor(tl.time())));
-    },
-  });
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true });
 
-  // 1. pay
   tl.fromTo(q('.m-pay path'), { opacity: 0, x: -6 }, { opacity: 1, x: 0, stagger: 0.12, duration: 0.3, ease: 'power2.out' }, 0.1)
-    .to(q('.m-terminal'), { fill: '#B58C63', duration: 0.2 }, 0.45)
-    .to(q('.m-screen'), { fill: '#D9BE9C', duration: 0.2 }, 0.5)
+    .to(q('.m-terminal-on'), { opacity: 1, duration: 0.2 }, 0.45)
+    .to(q('.m-screen-on'), { opacity: 1, duration: 0.2 }, 0.5)
     .to(q('.m-pay path'), { opacity: 0, duration: 0.2 }, 0.8);
 
-  // 2-5. the mat travels through the machine
   tl.fromTo(q('.m-mat'), { attr: { y: MAT.startY } }, { attr: { y: MAT.endY }, duration: 4 }, 1);
   q('.m-roller').forEach((r) => {
     const svgOrigin = `${r.dataset.cx} ${r.dataset.cy}`;
@@ -35,45 +29,46 @@ function buildTimeline(root, setStep) {
     tl.fromTo(b, { rotation: 0, svgOrigin }, { rotation: 900 * dir, svgOrigin, duration: 2.6 }, 1.4);
   });
 
-  // 4. UV-C on, then off
-  tl.to(q('.m-uv-fill'), { opacity: 0.32, duration: 0.3 }, 3)
+  tl.to(q('.m-uv-fill'), { opacity: 0.3, duration: 0.3 }, 3)
     .to(q('.m-uv-glow'), { opacity: 1, duration: 0.3 }, 3)
-    .to(q('.m-lamp'), { fill: '#F3EFFA', duration: 0.3 }, 3)
-    .to([q('.m-uv-fill'), q('.m-uv-glow')], { opacity: 0, duration: 0.3 }, 4.3)
-    .to(q('.m-lamp'), { fill: '#E3DCF3', duration: 0.3 }, 4.3);
+    .to(q('.m-lamp-on'), { opacity: 1, duration: 0.3 }, 3)
+    .to([q('.m-uv-fill'), q('.m-uv-glow'), q('.m-lamp-on')], { opacity: 0, duration: 0.3 }, 4.3);
 
-  // 5. roll grows in the tray, from the moment the mat reaches the bottom
   const rollStart = 1 + ((MAT.endY - MAT.h - MAT.startY) / (MAT.endY - MAT.startY)) * 4;
   tl.fromTo(q('.m-roll'), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, transformOrigin: '50% 50%', duration: 5 - rollStart, ease: 'power1.out' }, rollStart);
-  tl.to(q('.m-terminal'), { fill: '#4A463F', duration: 0.2 }, 4.6).to(q('.m-screen'), { fill: '#2B2925', duration: 0.2 }, 4.6);
-
+  tl.to([q('.m-terminal-on'), q('.m-screen-on')], { opacity: 0, duration: 0.2 }, 4.6);
   return tl;
 }
 
 export default function HowItWorks({ steps }) {
   const root = useRef(null);
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(-1);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    // Desktop: pin the section and drive the animation with scrolling
-    mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
-      const tl = buildTimeline(root.current, setStep);
-      ScrollTrigger.create({
-        animation: tl,
-        trigger: root.current,
-        start: 'top top',
-        end: '+=1800',
-        pin: true,
-        scrub: 0.8,
+    // Wide screens: the diagram stays put while the five steps scroll past it;
+    // each step plays its part of the machine.
+    mm.add('(min-width: 60rem) and (prefers-reduced-motion: no-preference)', () => {
+      const tl = buildTimeline(root.current);
+      root.current.querySelectorAll('.step').forEach((el, i) => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 62%',
+          end: 'bottom 62%',
+          onToggle: (self) => {
+            if (!self.isActive) return;
+            setStep(i);
+            tl.tweenTo(i + 1, { duration: 1.4, ease: 'power2.inOut' });
+          },
+        });
       });
     });
-    // Smaller screens: play on a loop while the section is visible
-    mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
-      const tl = buildTimeline(root.current, setStep);
-      tl.duration(9).repeat(-1).repeatDelay(1.2).pause();
+    // Narrow screens: no pinning; the diagram plays its loop while it is on screen.
+    mm.add('(max-width: 59.99rem) and (prefers-reduced-motion: no-preference)', () => {
+      const tl = buildTimeline(root.current);
+      tl.duration(9).repeat(-1).repeatDelay(1.2);
       ScrollTrigger.create({
-        trigger: root.current.querySelector('.machine-wrap'),
+        trigger: root.current.querySelector('.machine'),
         start: 'top bottom',
         end: 'bottom top',
         onToggle: (self) => (self.isActive ? tl.play() : tl.pause()),
@@ -83,28 +78,23 @@ export default function HowItWorks({ steps }) {
   }, { scope: root });
 
   return (
-    <section id="werking" className="how" ref={root}>
+    <section id="werking" className="how" ref={root} aria-labelledby="how-title">
       <div className="container how-grid">
         <div className="how-text">
-          <p className="eyebrow">Hoe het werkt</p>
-          <h2>Inschuiven. Even ademen.<br /><em>Meenemen.</em></h2>
-          <p className="lead">Ongeveer 40 seconden per mat.</p>
+          <h2 id="how-title">Hoe werkt het?</h2>
+          <p className="lead">Vijf stappen, ongeveer 40 seconden. Je team komt er niet aan te pas.</p>
           <ol className="steps">
             {steps.map((s, i) => (
-              <li key={s.title} className={i === step ? 'is-active' : i < step ? 'is-done' : ''}>
-                <span className="step-n">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
+              <li key={s.title} className={`step${i === step ? ' is-active' : ''}`}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
               </li>
             ))}
           </ol>
         </div>
-        <div className="machine-wrap">
+        <figure className="machine">
           <MachineSvg />
-          <p className="machine-note">Schematische doorsnede</p>
-        </div>
+        </figure>
       </div>
     </section>
   );

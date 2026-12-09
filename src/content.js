@@ -12,27 +12,26 @@ export const CONTACT = {
 
 export const STEPS = [
   { title: 'Betalen', text: 'Contactloos aan de machine, met bankkaart, Apple Pay of Google Pay.' },
-  { title: 'Inschuiven', text: 'De mat gaat rechtop in de opening bovenaan en wordt automatisch naar binnen getrokken.' },
+  { title: 'Inschuiven', text: 'De mat gaat rechtop in de opening bovenaan en wordt naar binnen getrokken.' },
   { title: 'Borstelen', text: 'Twee zachte borstelrollen reinigen beide kanten tegelijk.' },
   { title: 'UV-C-behandeling', text: 'Vier UV-C-lampen behandelen de mat in een volledig gesloten kamer.' },
   { title: 'Opgerold klaar', text: 'De mat komt droog en opgerold uit de bak onderaan.' },
 ];
 
-export const FEATURES = [
-  { title: 'Volledig selfservice', text: 'Je leden doen het zelf, na de les. Je team hoeft niets te doen.' },
-  { title: 'Beide kanten tegelijk', text: 'Borstels en UV-C in één beurt van ongeveer 40 seconden.' },
-  { title: 'Volledig droog', text: 'Geen water, geen chemicaliën, niets om bij te vullen.' },
-  { title: 'Meteen klaar', text: 'De mat komt droog en opgerold terug, klaar om mee te nemen.' },
-  { title: 'Veilig', text: 'De UV-C-kamer is volledig gesloten. De lampen gaan uit zodra de machine opengaat.' },
+export const REASONS = [
+  { title: 'Je team hoeft niets te doen', text: 'Je leden reinigen hun eigen mat, na de les.' },
+  { title: 'Beide kanten in één beurt', text: 'Borstels en UV-C, in ongeveer 40 seconden.' },
+  { title: 'Niets nat, niets bij te vullen', text: 'Geen water, geen zeep, geen chemicaliën.' },
+  { title: 'Veilig voor iedereen', text: 'De UV-C-kamer is gesloten en de lampen gaan uit zodra de machine opengaat.' },
   { title: 'Zacht voor je matten', text: 'Zachter dan chemische sprays, zodat matten langer meegaan.' },
 ];
 
 export const SPECS = [
   ['Afmetingen', 'ca. 85 × 61 × 115 cm'],
-  ['Matten', 'PVC, TPE, rubber · tot 70 cm breed, 8 mm dik'],
-  ['Reiniging', '2 borstelrollen + 4 UV-C-lampen'],
-  ['Duur', 'ca. 40 seconden'],
-  ['Stroom', '230 V-stopcontact'],
+  ['Matten', 'PVC, TPE en rubber'],
+  ['Matbreedte en dikte', 'tot 70 cm, tot 8 mm'],
+  ['Reiniging', '2 borstelrollen, 4 UV-C-lampen'],
+  ['Stroom', 'gewoon 230 V-stopcontact'],
   ['Verbinding', 'wifi of 4G'],
 ];
 

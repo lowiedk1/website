@@ -1,165 +1,169 @@
 import { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import SplitText from './components/SplitText/SplitText.jsx';
 import AnimatedContent from './components/AnimatedContent/AnimatedContent.jsx';
 import Faq from './components/Faq/Faq.jsx';
 import HowItWorks from './components/Machine/HowItWorks.jsx';
 import StudioVideo from './components/StudioVideo/StudioVideo.jsx';
-import { BRAND, CONTACT, STEPS, FEATURES, SPECS, FAQ } from './content.js';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import Light from './components/Light/Light.jsx';
+import StickyBar from './components/StickyBar/StickyBar.jsx';
+import { BRAND, CONTACT, STEPS, REASONS, SPECS, FAQ } from './content.js';
 
 const demoHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Gratis demo ${BRAND}`)}`;
 
-export default function App() {
-  const page = useRef(null);
+// The page's one reveal: a short rise as a section's body enters.
+function Reveal({ children, className, stagger = 0 }) {
+  return (
+    <AnimatedContent distance={24} duration={0.9} ease="power3.out" stagger={stagger} className={className}>
+      {children}
+    </AnimatedContent>
+  );
+}
 
-  // Slow, gentle parallax on the photo and video
-  useGSAP(() => {
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo('.hero-photo img', { scale: 1.12 }, { scale: 1, duration: 2.4, ease: 'power2.out' });
-      gsap.utils.toArray('[data-parallax]').forEach((el) => {
-        gsap.fromTo(el, { yPercent: -6 }, {
-          yPercent: 6, ease: 'none',
-          scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
-        });
-      });
-    });
-  }, { scope: page });
+export default function App() {
+  const heroStage = useRef(null);
+  const sunStage = useRef(null);
 
   return (
-    <div ref={page}>
-      <header className="site-header">
-        <div className="container header-inner">
-          <a href="#top" className="logo"><span className="logo-mark" />{BRAND}</a>
-          <nav aria-label="Hoofdmenu" className="nav">
+    <>
+      <header className="nav">
+        <div className="container nav-inner">
+          <a href="#top" className="wordmark">{BRAND}</a>
+          <nav aria-label="Hoofdmenu" className="nav-links">
             <a href="#werking">Hoe het werkt</a>
-            <a href="#voordelen">Voordelen</a>
-            <a href="#faq">Vragen</a>
+            <a href="#vragen">Vragen</a>
+            <a href="#contact" className="btn btn--small">Plan een demo</a>
           </nav>
-          <a href="#contact" className="btn btn-dark btn-sm">Plan een demo</a>
         </div>
       </header>
 
-      <main>
-        {/* HERO */}
-        <section id="top" className="hero container">
-          <div className="hero-text">
-            <AnimatedContent trigger="load" distance={16} duration={1.2} blur={6}>
-              <p className="eyebrow">Selfservice matreiniging voor studio's</p>
-            </AnimatedContent>
-            <h1 className="hero-title">
-              <SplitText text="Een schone mat." tag="span" className="hero-line" textAlign="left" splitType="words" effect="blur" delay={140} duration={1.4} />
-              <SplitText text="In 40 seconden." tag="span" className="hero-line hero-line-soft" textAlign="left" splitType="words" effect="blur" delay={140} duration={1.4} />
-            </h1>
-            <AnimatedContent trigger="load" delay={0.7} distance={20} duration={1.2} blur={6}>
-              <p className="hero-sub">
-                Je leden schuiven hun mat erin en nemen hem schoon, droog en opgerold weer mee. Zonder dat je team iets hoeft te doen.
-              </p>
-            </AnimatedContent>
-            <AnimatedContent trigger="load" delay={0.9} distance={20} duration={1.2} className="hero-ctas">
-              <a href={demoHref} className="btn btn-dark">Vraag een gratis demo aan</a>
-              <a href="#werking" className="link-arrow">Hoe het werkt <span aria-hidden="true">→</span></a>
-            </AnimatedContent>
-            <AnimatedContent trigger="load" delay={1.1} distance={10} duration={1.2}>
-              <ul className="hero-facts">
-                <li>± 40 seconden</li>
-                <li>Volledig droog</li>
-                <li>Geen chemicaliën</li>
-              </ul>
-            </AnimatedContent>
-          </div>
-          <div className="hero-photo">
-            <img
-              src="/media/studio-photo.webp"
-              width="1200"
-              height="1603"
-              alt="De matreiniger aan de balie van een lichte pilatesstudio met reformers op de achtergrond."
-              fetchPriority="high"
-            />
+      <main id="top">
+        {/* HERO · Settled: the head on plain paper, the studio photo in the window light */}
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="container hero-grid">
+            <div className="hero-text">
+              <h1 id="hero-title">Een schone mat in 40 seconden.</h1>
+              <p className="lead">Je leden reinigen hun mat zelf: droog, zonder chemicaliën.</p>
+              <div className="actions">
+                <a href={demoHref} className="btn">Plan een gratis demo</a>
+                <a href="#werking" className="btn btn--clear">Zo werkt het</a>
+              </div>
+            </div>
+            <div className="hero-stage" ref={heroStage}>
+              <Light reference={heroStage} mode="ground" className="light--hero" />
+              <figure className="hero-photo">
+                <img
+                  src="/media/studio-photo.webp"
+                  width="1200"
+                  height="1603"
+                  alt="De matreiniger naast de balie van een lichte pilatesstudio, met reformers bij het raam."
+                  fetchPriority="high"
+                />
+                <Light reference={heroStage} mode="over" />
+              </figure>
+            </div>
           </div>
         </section>
 
-        {/* AFTER CLASS: problem + video */}
-        <section className="after container">
-          <AnimatedContent distance={40} duration={1.2} blur={6} className="after-text">
-            <p className="eyebrow">Na de les</p>
-            <h2>Geen sprayfles en doek meer.</h2>
-            <p className="lead">
-              Matten met de hand reinigen kost tijd, gebeurt niet altijd even grondig en laat ze vochtig achter.
-              Met {BRAND} doen je leden het zelf, en zien ze de hygiëne die ze verdienen.
-            </p>
-          </AnimatedContent>
-          <div className="after-media">
-            <div data-parallax className="parallax-inner">
+        {/* PINNED · the machine, step by step */}
+        <HowItWorks steps={STEPS} />
+
+        {/* SHOWCASE · the machine in a studio */}
+        <section className="showcase" aria-labelledby="showcase-title">
+          <div className="container">
+            <div className="head-split">
+              <h2 id="showcase-title">Hoe ziet het eruit in je studio?</h2>
+              <p className="lead">Inschuiven na de les, opgerold weer meenemen.</p>
+            </div>
+            <Reveal>
               <StudioVideo
-                className="after-video"
+                className="showcase-video"
                 src="/media/studio.mp4"
                 poster="/media/studio-poster.jpg"
                 label="Een studiolid schuift haar mat in de machine en neemt hem daarna opgerold mee uit de bak."
               />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ROWS · why */}
+        <section className="reasons" aria-labelledby="reasons-title">
+          <div className="container rows-grid">
+            <h2 id="reasons-title">Waarom geen sprayfles meer?</h2>
+            <Reveal className="rows" stagger={0.08}>
+              {REASONS.map((r) => (
+                <div key={r.title} className="row">
+                  <h3>{r.title}</h3>
+                  <p>{r.text}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        {/* A FIGURE IN SUN + TABLE · does it fit */}
+        <section className="fit" aria-labelledby="fit-title">
+          <div className="container fit-grid">
+            <div className="sun" ref={sunStage}>
+              <Light reference={sunStage} mode="ground" className="light--sun" />
+              <p className="figure"><span className="num">40</span><span className="unit">s</span></p>
+              <p className="figure-note">per mat, van inschuiven tot opgerold</p>
+            </div>
+            <div className="fit-body">
+              <h2 id="fit-title">Past het in mijn studio?</h2>
+              <table className="specs">
+                <caption className="visually-hidden">Specificaties</caption>
+                <tbody>
+                  {SPECS.map(([k, v]) => (
+                    <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="fine">We zitten in de lanceringsfase. Specificaties kunnen nog wijzigen.</p>
             </div>
           </div>
         </section>
 
-        {/* HOW IT WORKS (pinned scroll animation) */}
-        <HowItWorks steps={STEPS} />
-
-        {/* FEATURES */}
-        <section id="voordelen" className="features container">
-          <AnimatedContent distance={40} duration={1.2} blur={6}>
-            <p className="eyebrow">Voordelen</p>
-            <h2 className="section-title">Rust voor je team.<br /><em>Vertrouwen voor je leden.</em></h2>
-          </AnimatedContent>
-          <AnimatedContent distance={40} duration={1.1} stagger={0.1} className="feature-grid">
-            {FEATURES.map((f, i) => (
-              <article key={f.title} className="feature">
-                <span className="feature-n">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </article>
-            ))}
-          </AnimatedContent>
-          <AnimatedContent distance={30} duration={1.1} className="specs">
-            {SPECS.map(([k, v]) => (
-              <div key={k} className="spec"><span>{k}</span><span>{v}</span></div>
-            ))}
-          </AnimatedContent>
-          <p className="fine">Lanceringsfase: specificaties kunnen nog wijzigen.</p>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" className="faq-section">
-          <div className="container faq-container">
-            <AnimatedContent distance={40} duration={1.2} blur={6}>
-              <h2 className="section-title">Vragen</h2>
-            </AnimatedContent>
-            <AnimatedContent distance={30} duration={1.1}>
-              <Faq items={FAQ} />
-            </AnimatedContent>
+        {/* CONVERSATIONAL FAQ */}
+        <section id="vragen" className="questions" aria-labelledby="faq-title">
+          <div className="container rows-grid">
+            <h2 id="faq-title">Nog vragen?</h2>
+            <Faq items={FAQ} />
           </div>
         </section>
 
-        {/* CONTACT */}
-        <section id="contact" className="contact container">
-          <AnimatedContent distance={40} duration={1.2} blur={6}>
-            <h2>Ervaar het in<br /><em>je eigen studio.</em></h2>
-            <p className="lead">We komen langs met een gratis demo en kijken samen waar de machine het mooist staat. Vrijblijvend.</p>
-            <div className="contact-actions">
-              <a href={demoHref} className="btn btn-dark">Vraag een gratis demo aan</a>
-              <a href={`mailto:${CONTACT.email}`} className="link">{CONTACT.email}</a>
-              <a href={`tel:${CONTACT.phoneHref}`} className="link">{CONTACT.phone}</a>
+        {/* CLOSE · the booking beside one last photograph */}
+        <section id="contact" className="close" aria-labelledby="close-title">
+          <div className="container close-grid">
+            <figure className="close-photo">
+              <img src="/media/studio-empty.webp" width="1280" height="720" loading="lazy" alt="De machine in een lege, zonnige yogastudio, de opvangbak leeg." />
+            </figure>
+            <div className="close-text">
+              <h2 id="close-title">Zie het in je eigen studio.</h2>
+              <p className="lead">We komen langs met een gratis demo. Vrijblijvend.</p>
+              <div className="actions">
+                <a href={demoHref} className="btn">Plan een gratis demo</a>
+              </div>
+              <ul className="contact-list">
+                <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+                <li><a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a></li>
+              </ul>
             </div>
-          </AnimatedContent>
+          </div>
         </section>
       </main>
 
-      <footer className="container site-footer">
-        <p>© 2026 {BRAND} · {CONTACT.name} · {CONTACT.city}</p>
-        <p>In lanceringsfase</p>
+      {/* FOOTER · colophon block */}
+      <footer className="footer">
+        <div className="container">
+          <p>
+            {BRAND} is een selfservice-matreiniger voor yoga- en pilatesstudio&apos;s, ontwikkeld door {CONTACT.name} in {CONTACT.city}.
+            We zitten in de lanceringsfase en plaatsen de eerste machines. © 2026 {BRAND}.
+          </p>
+        </div>
       </footer>
-    </div>
+
+      <StickyBar href={demoHref} after=".hero" before="#contact" action="Plan een demo">
+        Gratis demo in je eigen studio
+      </StickyBar>
+    </>
   );
 }

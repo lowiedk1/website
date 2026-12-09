@@ -1,0 +1,32 @@
+[
+ {
+  "shape": "Conversational FAQ",
+  "theme": "refract",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "Settled",
+  "nav": "edge-aligned",
+  "footer": "colophon block",
+  "imagery": "photographs + labelled diagram",
+  "photos": [],
+  "entry": "window light across the studio photo",
+  "fingerprint": "refract-glass-noon",
+  "sections": [
+   "hero",
+   "pinned how-it-works",
+   "video",
+   "rows",
+   "sun figure + specs",
+   "faq",
+   "close"
+  ],
+  "signature": "window light falling across the studio photo",
+  "waived": [
+   "80",
+   "44c",
+   "79"
+  ],
+  "prompt": "self-service UV-C yoga mat cleaner for studios",
+  "date": "2026-12-09",
+  "mode": "build"
+ }
+]

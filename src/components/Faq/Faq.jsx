@@ -1,30 +1,19 @@
-import { useRef, useState } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import { useId, useState } from 'react';
 
-gsap.registerPlugin(useGSAP);
-
+// Disclosures: the answer opens by grid rows (0fr to 1fr) in CSS, so nothing
+// animates height and every answer is in the markup.
 function Item({ q, a, open, onToggle }) {
-  const body = useRef(null);
-  const first = useRef(true);
-
-  useGSAP(() => {
-    if (first.current) {
-      first.current = false;
-      gsap.set(body.current, { height: open ? 'auto' : 0 });
-      return;
-    }
-    gsap.to(body.current, { height: open ? 'auto' : 0, duration: 0.45, ease: 'power3.inOut' });
-  }, { dependencies: [open] });
-
+  const id = useId();
   return (
     <div className={`faq-item${open ? ' is-open' : ''}`}>
-      <button className="faq-q" aria-expanded={open} onClick={onToggle}>
-        <span>{q}</span>
-        <span className="faq-icon" aria-hidden="true" />
-      </button>
-      <div className="faq-a" ref={body}>
-        <p>{a}</p>
+      <h3 className="faq-head">
+        <button className="faq-q" aria-expanded={open} aria-controls={id} onClick={onToggle}>
+          <span>{q}</span>
+          <span className="faq-icon" aria-hidden="true" />
+        </button>
+      </h3>
+      <div className="faq-a" id={id} role="region">
+        <div><p>{a}</p></div>
       </div>
     </div>
   );
