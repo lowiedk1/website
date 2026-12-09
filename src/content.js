@@ -1,6 +1,6 @@
 // All site content in one place. Replace the placeholders when they are known.
 // Note: the business model / pricing is deliberately left out for now.
-export const BRAND = '[MERKNAAM]';
+export const BRAND = 'Lumat';
 
 export const CONTACT = {
   name: 'Lowie de Keyser',
