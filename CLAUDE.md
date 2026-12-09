@@ -11,7 +11,7 @@
 
 - The site sells a self-service UV-C yoga mat cleaning machine to studio owners (Flanders first). Goal: get them to request a free, no-obligation demo.
 - All copy in Dutch (Flemish), addressing the owner as "je". Tone: calm, clear, confident, premium; never pushy or overly technical.
-- All copy lives in `src/content.js`. Brand name: StudioMat (the `BRAND` constant; chosen by the user, Dec 2026, replacing Lumat). Trademark and domain not yet checked.
+- All copy lives in `src/content.js`. Brand name: StudioMat (the `BRAND` constant; the logo form "StudioMat." with a full stop is `LOGO`, used in the nav wordmark and footer mast; chosen by the user, Dec 2026, replacing Lumat). Trademark and domain not yet checked.
 - Launch phase: never invent reviews, testimonials, customer logos, statistics, awards or certifications.
 - No percentages or lab results about this machine (e.g. "kills 99.9% of bacteria") until there is a test report. The user allowed general, sourced facts: bacteria and moulds can build up on mats, a small lab test found a "natural" mat spray no better than water (SFU Undergraduate Research Journal; source kept in a comment in content.js, the user asked to drop the visible link), and UV-C light makes bacteria and viruses harmless in general (used in hospitals). Cite a source for any study.
 - Use placeholders like `[PRODUCTFOTO]` and `[VIDEO]` where real content is missing.

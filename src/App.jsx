@@ -5,7 +5,7 @@ import HowItWorks from './components/Machine/HowItWorks.jsx';
 import StudioVideo from './components/StudioVideo/StudioVideo.jsx';
 import Light from './components/Light/Light.jsx';
 import StickyBar from './components/StickyBar/StickyBar.jsx';
-import { BRAND, CONTACT, STEPS, WHY, FAQ, WAITLIST } from './content.js';
+import { BRAND, LOGO, CONTACT, STEPS, WHY, FAQ, WAITLIST } from './content.js';
 
 const waitlistHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${WAITLIST.subject} ${BRAND}`)}`;
 const demoHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Gratis demo ${BRAND}`)}`;
@@ -26,7 +26,7 @@ export default function App() {
     <>
       <header className="nav">
         <div className="nav-pill">
-          <a href="#top" className="wordmark">{BRAND}</a>
+          <a href="#top" className="wordmark">{LOGO}</a>
           <nav aria-label="Hoofdmenu" className="nav-links">
             <a href="#werking">Hoe het werkt</a>
             <a href="#vragen">Vragen</a>
@@ -144,7 +144,7 @@ export default function App() {
       {/* FOOTER · mast: the wordmark large over the links */}
       <footer className="footer">
         <div className="container">
-          <p className="footer-mast" aria-hidden="true">{BRAND}</p>
+          <p className="footer-mast" aria-hidden="true">{LOGO}</p>
           <div className="footer-row">
             <ul className="footer-links">
               <li><a href="#werking">Hoe het werkt</a></li>

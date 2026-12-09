@@ -1,6 +1,8 @@
 // All site content in one place. Replace the placeholders when they are known.
 // Note: the business model / pricing is deliberately left out for now.
 export const BRAND = 'StudioMat';
+// The logo form of the name, with its full stop: nav wordmark and footer mast.
+export const LOGO = 'StudioMat.';
 
 export const CONTACT = {
   name: 'Lowie de Keyser',
