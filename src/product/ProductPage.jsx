@@ -1,7 +1,7 @@
 import Faq from '../components/Faq/Faq.jsx';
 import HowItWorks from '../components/Machine/HowItWorks.jsx';
 import StudioVideo from '../components/StudioVideo/StudioVideo.jsx';
-import { BRAND, LOGO, CONTACT, FAQ, PRODUCT as P, WAITLIST_FORM } from '../content.js';
+import { LOGO, CONTACT, FAQ, FOOTER_NOTE, PRODUCT as P, WAITLIST_FORM } from '../content.js';
 import WaitlistForm from './WaitlistForm.jsx';
 
 // The front view with its real outer dimensions drawn as orange redlines.
@@ -123,37 +123,19 @@ export default function ProductPage() {
         </section>
       </main>
 
-      {/* FOOTER · index columns on the proof ground */}
+      {/* FOOTER · mast: the wordmark large over the links, as on the main site */}
       <footer className="footer proof">
-        <div className="container footer-grid">
-          <div className="footer-brand">
-            <p className="wordmark">{LOGO}</p>
-            <p className="footer-note">
-              {BRAND} is een selfservice-matreiniger voor yoga- en pilatesstudio&apos;s, ontwikkeld in Gent. We zitten in de lanceringsfase.
-            </p>
-          </div>
-          <div>
-            <h2 className="footer-head">Deze pagina</h2>
-            <ul className="footer-list">
+        <div className="container">
+          <p className="footer-mast" aria-hidden="true">{LOGO}</p>
+          <div className="footer-row">
+            <ul className="footer-links">
               <li><a href="#gebruik">Gebruik</a></li>
               <li><a href="#binnenin">Binnenin</a></li>
               <li><a href="#vragen">Vragen</a></li>
+              <li><a href="#wachtlijst">Wachtlijst</a></li>
+              <li><a href="/">Website</a></li>
             </ul>
-          </div>
-          <div>
-            <h2 className="footer-head">Contact</h2>
-            <ul className="footer-list">
-              <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-              <li><a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a></li>
-              <li>{CONTACT.city}</li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="footer-head">Meer</h2>
-            <ul className="footer-list">
-              <li><a href="/">De volledige website</a></li>
-              <li>© 2026 {BRAND}</li>
-            </ul>
+            <p className="footer-note">{FOOTER_NOTE}</p>
           </div>
         </div>
       </footer>

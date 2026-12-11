@@ -120,6 +120,9 @@ export const PRODUCT = {
 
 // The waiting-list form. Posts to VITE_WAITLIST_ENDPOINT (e.g. a Formspree
 // form URL) when it is set; without it the form opens a filled-in e-mail.
+// The footer note under the mast (same words as the main site's footer).
+export const FOOTER_NOTE = `${BRAND} is een selfservice-matreiniger voor yoga- en pilatesstudio's, ontwikkeld door Lowie de Keyser, Noah De Meyer en Nicolas De Meyer, drie jonge, ondernemende studenten uit Gent. We zitten in de lanceringsfase. © 2026 ${BRAND}.`;
+
 export const WAITLIST_FORM = {
   title: 'Wachtlijst',
   note: 'Vrijblijvend. Je krijgt alleen updates over StudioMat.',
