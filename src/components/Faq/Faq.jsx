@@ -19,8 +19,8 @@ function Item({ q, a, open, onToggle }) {
   );
 }
 
-export default function Faq({ items }) {
-  const [open, setOpen] = useState(0);
+export default function Faq({ items, initial = 0 }) {
+  const [open, setOpen] = useState(initial);
   return (
     <div className="faq">
       {items.map((it, i) => (

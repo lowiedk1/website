@@ -45,7 +45,6 @@ export default function ProductPage() {
           <nav aria-label="Productpagina" className="slab-links">
             <a href="#gebruik">Gebruik</a>
             <a href="#binnenin">Binnenin</a>
-            <a href="#afmetingen">Afmetingen</a>
             <a href="#vragen">Vragen</a>
           </nav>
           <a href="#wachtlijst" className="btn btn--small">Wachtlijst</a>
@@ -89,26 +88,10 @@ export default function ProductPage() {
         {/* INSIDE · pinned: the mat travels through the cutaway as you scroll */}
         <HowItWorks id="binnenin" title={P.inside.title} lead={P.inside.lead} steps={P.steps} />
 
-        {/* FIT · the specification beside the machine in a real studio */}
-        <section id="afmetingen" className="row" aria-labelledby="fit-title">
-          <div className="container row-grid">
-            <div className="row-text">
-              <h2 id="fit-title">{P.fit.title}</h2>
-              <p>{P.fit.text}</p>
-              <dl className="specs set">
-                {P.specs.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd className="num">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <figure className="row-proof fit-photo crop crop--sheet">
-              <img src="/media/product-studio.webp" width="1200" height="1603" loading="lazy" alt={P.fit.alt} />
-            </figure>
-          </div>
-        </section>
+        {/* IN THE STUDIO · the machine beside the desk, edge to edge */}
+        <figure id="in-je-studio" className="wide">
+          <img src="/media/product-studio-wide.webp" width="2880" height="2311" loading="lazy" alt={P.fit.alt} />
+        </figure>
 
         {/* QUESTIONS · as rows under an ink rule */}
         <section id="vragen" className="row" aria-labelledby="faq-title">
@@ -121,12 +104,12 @@ export default function ProductPage() {
               </p>
             </div>
             <div className="row-proof set">
-              <Faq items={FAQ} />
+              <Faq items={FAQ} initial={-1} />
             </div>
           </div>
         </section>
 
-        {/* CLOSE · the waiting list again, with every field */}
+        {/* CLOSE · the waiting list again: what to expect, then the same two fields */}
         <section id="wachtlijst" className="row row--close" aria-labelledby="close-title">
           <div className="container row-grid">
             <div className="row-text">
@@ -134,7 +117,7 @@ export default function ProductPage() {
               <p>{P.close.text}</p>
             </div>
             <div className="row-proof sheet crop crop--sheet">
-              <WaitlistForm full source="productpagina, onderaan" />
+              <WaitlistForm source="productpagina, onderaan" />
             </div>
           </div>
         </section>
@@ -154,7 +137,6 @@ export default function ProductPage() {
             <ul className="footer-list">
               <li><a href="#gebruik">Gebruik</a></li>
               <li><a href="#binnenin">Binnenin</a></li>
-              <li><a href="#afmetingen">Afmetingen</a></li>
               <li><a href="#vragen">Vragen</a></li>
             </ul>
           </div>

@@ -31,7 +31,7 @@ Third-party skills the user asked for, copied unchanged with their licences: `ui
 
 - A second Vite entry (`product/index.html`, `src/product/`), next to the main site, which stays as it is. The main site as of 9 Dec 2026 is also kept on the branch `archief/website-v1`.
 - Hallmark build, theme Studio (cool proof paper with a dot grid, Hedvig Letters Serif over Geist, one orange for the action and the construction lines). Own `tokens.css`/`base.css` in `src/product/`; don't mix them with the main site's.
-- Product-page photos are sharpened copies (EDSR x4 upscale, denoise, unsharp mask): `product-front.webp` (1152 × 1440, the 4:5 crop of studio-empty.webp), `product-studio.webp`, `product-poster.webp`. The main site keeps the originals.
+- Product-page photos are sharpened copies (EDSR x4 upscale, denoise, unsharp mask): `product-front.webp` (1152 × 1440, the 4:5 crop of studio-empty.webp), `product-studio-wide.webp` (2880 × 2311, the lower band of studio-photo.webp, full width with no text), `product-poster.webp`. The main site keeps the originals.
 - Signature: the front photo `public/media/product-front.webp` with orange redlines at the machine's real outer size. The guide positions (`--m-l/r/t/b` in product.css) are the machine's edges in that exact file: re-measure them if the photo changes.
 - Waiting-list form (`src/product/WaitlistForm.jsx`) posts FormData to `VITE_WAITLIST_ENDPOINT` (e.g. Formspree); without it, it opens a filled-in mailto.
 - The "Binnenin" section reuses `HowItWorks` (props `id`, `title`, `lead`, `steps`) with `PRODUCT.steps`; step 4 carries the UV-C lamp facts. Its Studio styling is in product.css.

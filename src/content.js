@@ -97,34 +97,24 @@ export const PRODUCT = {
   },
   inside: {
     title: 'Twee borstels, vier UV-C-lampen, geen druppel water.',
-    lead: 'Scroll mee: zo gaat een mat erdoorheen.',
+    lead: 'Zo gaat een mat erdoorheen.',
   },
   // The product page's scroll animation. Step 4 carries the facts about the lamps:
   // general UV-C facts only, no figures about this machine's own results.
   steps: [
-    { title: 'Betalen', text: 'Je lid betaalt contactloos aan de machine, met bankkaart, Apple Pay of Google Pay.' },
-    { title: 'Inschuiven', text: 'De mat gaat rechtop in de opening bovenaan en wordt naar binnen getrokken.' },
-    { title: 'Borstelen', text: 'Twee zachte borstelrollen reinigen beide kanten van de mat tegelijk.' },
-    { title: 'UV-C-licht', text: 'Vier UV-C-lampen belichten beide kanten in een volledig gesloten kamer. Het licht beschadigt het erfelijk materiaal van bacteriën en virussen, zodat ze onschadelijk worden. Gaat de machine open, dan gaan de lampen meteen uit.' },
-    { title: 'Opgerold klaar', text: 'De mat komt droog en opgerold uit de bak onderaan, klaar voor de volgende les.' },
+    { title: 'Betalen', text: 'Contactloos, met bankkaart, Apple Pay of Google Pay.' },
+    { title: 'Inschuiven', text: 'De mat gaat rechtop in de opening bovenaan.' },
+    { title: 'Borstelen', text: 'Twee zachte borstelrollen reinigen beide kanten.' },
+    { title: 'UV-C-licht', text: 'Vier UV-C-lampen belichten beide kanten in een gesloten kamer. Het licht beschadigt het erfelijk materiaal van bacteriën en virussen, zodat ze onschadelijk worden. Opent de machine, dan gaan de lampen meteen uit.' },
+    { title: 'Opgerold klaar', text: 'De mat komt droog en opgerold uit de bak.' },
   ],
   fit: {
-    title: 'Past naast je balie.',
-    text: 'Een beetje vloer, een stopcontact en wifi. Wij leveren, installeren en onderhouden.',
-    alt: 'De machine naast de balie van een lichte pilatesstudio, met reformers bij het raam.',
+    alt: 'De machine naast de balie van een lichte pilatesstudio, met reformers op de achtergrond.',
   },
-  specs: [
-    ['Afmetingen', 'ca. 85 × 61 × 115 cm'],
-    ['Matten', 'PVC, TPE en rubber, tot 70 cm breed en 8 mm dik'],
-    ['Reiniging', '2 borstelrollen en 4 UV-C-lampen, volledig droog'],
-    ['Duur', 'ongeveer 40 seconden per mat'],
-    ['Aansluiting', '230 V, wifi of 4G'],
-    ['Betalen', 'contactloos aan de machine'],
-  ],
   questions: 'Vragen van studio’s',
   close: {
     title: 'Wees er als eerste bij.',
-    text: 'We plaatsen de eerste machines in Vlaanderen. Op de wachtlijst krijg je als eerste een demonstratie in je eigen studio.',
+    text: 'StudioMat is nog volop in ontwikkeling. Op de wachtlijst hoor je als eerste hoe de machine vordert en wanneer je een demonstratie in je studio kunt plannen.',
   },
 };
 
@@ -132,7 +122,7 @@ export const PRODUCT = {
 // form URL) when it is set; without it the form opens a filled-in e-mail.
 export const WAITLIST_FORM = {
   title: 'Wachtlijst',
-  note: 'Vrijblijvend. We nemen zelf contact op.',
+  note: 'Vrijblijvend. Je krijgt alleen updates over StudioMat.',
   action: 'Zet me op de wachtlijst',
   busy: 'Even geduld…',
   fields: {
