@@ -76,3 +76,67 @@ export const WAITLIST = {
   action: 'Zet me op de wachtlijst',
   subject: 'Wachtlijst',
 };
+
+// ---------------------------------------------------------------------------
+// Product page (/product/). A separate page next to the main site: the machine
+// shown as a measured drawing, with the waiting list in the first screen.
+// Same claim rules as above: no figures about the machine's own results.
+export const PRODUCT = {
+  title: 'Elke mat schoon, na elke les.',
+  lead: 'Je leden reinigen hun mat zelf: droog, met borstels en UV-C.',
+  // Front view. Real outer dimensions; the depth is named in the caption.
+  front: {
+    width: 'ca. 85 cm',
+    height: 'ca. 115 cm',
+    caption: 'Vooraanzicht. 61 cm diep, past op een gewoon stopcontact.',
+    alt: 'De StudioMat-machine van voren, in een lege, zonnige yogastudio.',
+  },
+  use: {
+    title: 'Inschuiven na de les. Opgerold weer mee.',
+    text: 'Je leden doen het zelf, in ongeveer 40 seconden. Je team hoeft niets bij te vullen of af te vegen.',
+  },
+  inside: {
+    title: 'Twee borstels, vier UV-C-lampen, geen druppel water.',
+    text: 'Beide kanten van de mat gaan langs zachte borstelrollen en door een gesloten UV-C-kamer. UV-C-licht maakt bacteriën en virussen onschadelijk; daarom wordt het ook in ziekenhuizen gebruikt.',
+  },
+  fit: {
+    title: 'Past naast je balie.',
+    text: 'Een beetje vloer, een stopcontact en wifi. Wij leveren, installeren en onderhouden.',
+    alt: 'De machine naast de balie van een lichte pilatesstudio, met reformers bij het raam.',
+  },
+  specs: [
+    ['Afmetingen', 'ca. 85 × 61 × 115 cm'],
+    ['Matten', 'PVC, TPE en rubber, tot 70 cm breed en 8 mm dik'],
+    ['Reiniging', '2 borstelrollen en 4 UV-C-lampen, volledig droog'],
+    ['Duur', 'ongeveer 40 seconden per mat'],
+    ['Aansluiting', '230 V, wifi of 4G'],
+    ['Betalen', 'contactloos aan de machine'],
+  ],
+  questions: 'Vragen van studio’s',
+  close: {
+    title: 'Wees er als eerste bij.',
+    text: 'We plaatsen de eerste machines in Vlaanderen. Op de wachtlijst krijg je als eerste een demonstratie in je eigen studio.',
+  },
+};
+
+// The waiting-list form. Posts to VITE_WAITLIST_ENDPOINT (e.g. a Formspree
+// form URL) when it is set; without it the form opens a filled-in e-mail.
+export const WAITLIST_FORM = {
+  title: 'Wachtlijst',
+  note: 'Vrijblijvend. We nemen zelf contact op.',
+  action: 'Zet me op de wachtlijst',
+  busy: 'Even geduld…',
+  fields: {
+    name: 'Je naam',
+    studio: 'Naam van je studio',
+    city: 'Gemeente',
+    email: 'E-mailadres',
+  },
+  errors: {
+    studio: 'Vul de naam van je studio in.',
+    email: 'Dit e-mailadres lijkt onvolledig. Schrijf het als naam@voorbeeld.be.',
+  },
+  sent: 'Bedankt. Je staat op de wachtlijst; we mailen je op ',
+  mail: 'Je mailprogramma opent met je gegevens erin. Verstuur die mail om je in te schrijven.',
+  failed: 'Dat lukte niet. Probeer het zo meteen opnieuw, of mail ons rechtstreeks.',
+};

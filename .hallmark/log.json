@@ -1,5 +1,32 @@
 [
  {
+  "shape": "Split Studio",
+  "theme": "studio",
+  "axes": "light/roman-serif/cool",
+  "hero": "Counter",
+  "nav": "slab",
+  "footer": "index columns",
+  "imagery": "photographs + labelled cutaway",
+  "photos": [],
+  "entry": "the measured front view beside the waiting list",
+  "fingerprint": "studio-redline-front",
+  "sections": [
+   "hero counter",
+   "in use + video",
+   "cutaway sheet",
+   "specs + photo",
+   "faq rows",
+   "waitlist close"
+  ],
+  "signature": "the front view drawn to its real outer dimensions with orange redlines",
+  "waived": [
+   "80"
+  ],
+  "prompt": "high-end creative product page for StudioMat with a waiting list",
+  "date": "2026-12-11",
+  "mode": "build"
+ },
+ {
   "shape": "Photographic",
   "theme": "refract",
   "axes": "light/grotesk-sans/cool",
