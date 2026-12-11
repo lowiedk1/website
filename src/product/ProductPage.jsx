@@ -5,7 +5,7 @@ import { BRAND, LOGO, CONTACT, STEPS, FAQ, PRODUCT as P, WAITLIST_FORM } from '.
 import WaitlistForm from './WaitlistForm.jsx';
 
 // The front view with its real outer dimensions drawn as orange redlines.
-// The guide positions are the machine's edges in product-front.webp (576 x 720).
+// The guide positions are the machine's edges in product-front.webp (1152 x 1440, upscaled 2x from the video frame).
 function FrontView() {
   return (
     <figure className="front">
@@ -13,8 +13,8 @@ function FrontView() {
         <img
           className="front-photo"
           src="/media/product-front.webp"
-          width="576"
-          height="720"
+          width="1152"
+          height="1440"
           alt={P.front.alt}
           fetchPriority="high"
         />
@@ -84,7 +84,7 @@ export default function ProductPage() {
               <StudioVideo
                 className="use-video"
                 src="/media/studio.mp4"
-                poster="/media/studio-poster.jpg"
+                poster="/media/product-poster.webp"
                 label="Een studiolid schuift haar mat in de machine en neemt hem daarna opgerold mee uit de bak."
               />
             </div>
@@ -120,7 +120,7 @@ export default function ProductPage() {
               </dl>
             </div>
             <figure className="row-proof fit-photo crop crop--sheet">
-              <img src="/media/studio-photo.webp" width="1200" height="1603" loading="lazy" alt={P.fit.alt} />
+              <img src="/media/product-studio.webp" width="1200" height="1603" loading="lazy" alt={P.fit.alt} />
             </figure>
           </div>
         </section>

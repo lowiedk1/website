@@ -91,7 +91,7 @@ a.wordmark { display: inline-flex; align-items: center; min-height: 44px; }
 .front-sheet { position: relative; }
 .front-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); }
 .guides { position: absolute; inset: 0; pointer-events: none;
-  /* the machine's edges in the 576 x 720 photograph */
+  /* the machine's edges in the 1152 x 1440 photograph */
   --m-l: 22.6%; --m-r: 77.3%; --m-t: 39.9%; --m-b: 96.8%;
 }
 .ext, .dim { position: absolute; background: var(--color-accent); }
