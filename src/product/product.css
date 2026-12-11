@@ -2,14 +2,17 @@
  * hero: Counter · nav: slab · footer: index columns · imagery: photographs (the owner's renders of the machine in a studio, the video) and the product as a labelled cutaway · signature: the machine's front view drawn to its real outer dimensions with orange redlines
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, the guides sit on fixed photo coordinates, so the front view keeps one fixed 4:5 crop at every width */
-/* Hallmark · swap · draw asked for pricing with a period switch and a code sample (sign-up anatomy); pricing stays off the page until the owner allows it and there is no code, so the rows are use, inside, fit and questions from the buy anatomy */
+/* Hallmark · swap · draw asked for pricing with a period switch and a code sample (sign-up anatomy); pricing stays off the page until the owner allows it and there is no code, so the rows are use, inside (pinned, the mat scrolled through the cutaway, as on the main site), fit and questions from the buy anatomy */
 /* Hallmark · waive 80 · the labelled cutaway of rollers, brushes and the UV-C chamber is drawn · no photograph of the machine's inside exists yet, it is in development */
+/* Hallmark · waive 58 · the pinned machine section counts its five steps as one screen · only one step is visible at a time, the others are hidden until you scroll to them */
 @import url("./tokens.css");
 @import url("./base.css");
 
 :root {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0 0.18 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --guide-gap: 32px;
+  /* the lamps' own light, only inside the cutaway */
+  --color-uv: oklch(60% 0.17 292); --color-uv-soft: oklch(94% 0.03 292);
 }
 
 /* ---------- ground: the proof, only on hero, nav and footer ---------- */
@@ -24,7 +27,7 @@
 /* ---------- crop marks: eight ticks off the corners of a printed piece ---------- */
 .crop { position: relative; --l: 8px; --o: 10px; }
 .crop--sheet { --l: 12px; --o: 16px; }
-.crop::before {
+.crop::before, .how .machine::before {
   content: ""; position: absolute; inset: calc(-1 * var(--o)); pointer-events: none; z-index: var(--z-raised);
   --m: linear-gradient(var(--color-mark), var(--color-mark));
   background:
@@ -128,11 +131,6 @@ a.wordmark { display: inline-flex; align-items: center; min-height: 44px; }
 .row h2 { max-width: 16ch; }
 .row-proof { min-width: 0; }
 
-/* in use: the steps as a numbered set under an ink rule */
-.steps { list-style: none; margin: var(--space-md) 0 0; padding: 0; counter-reset: step; border-top: var(--rule-hair) solid var(--color-ink); max-width: 26rem; }
-.steps li { counter-increment: step; display: flex; gap: var(--space-md); align-items: baseline; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.steps li::before { content: counter(step); min-width: 1.5em; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.step-title { font-weight: 500; }
 
 .video { position: relative; }
 .use-video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); }
@@ -145,28 +143,86 @@ a.wordmark { display: inline-flex; align-items: center; min-height: 44px; }
 .video-toggle:active { transform: translateY(1px); }
 .video-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* inside: the cutaway in ink, the leaders in orange */
-.drawing { padding: var(--space-xl); }
-.machine-svg { width: 100%; max-width: 30rem; height: auto; margin-inline: auto; overflow: visible; }
+/* inside: pinned on wide screens, the mat travels through the cutaway as you scroll */
+.how { padding-block: var(--section-gap-s); background: var(--color-paper-2); border-block: var(--rule-hair) solid var(--color-rule); }
+.how-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.how-head { display: grid; gap: var(--space-sm); }
+.how-head h2 { max-width: 18ch; }
+.how-head .lead { color: var(--color-muted); }
+.how-count, .rail { display: none; }
+.how .machine { position: relative; --l: 12px; --o: 16px; margin: 0; display: grid; place-items: center; aspect-ratio: 5 / 6; max-height: 80svh; background: var(--color-paper-hi); border-radius: var(--radius-card); box-shadow: var(--shadow-sheet); padding: var(--space-lg); }
+.machine-svg { width: 100%; height: 100%; overflow: visible; }
+.how .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; border-top: var(--rule-hair) solid var(--color-ink); }
+.how .step { counter-increment: step; display: grid; grid-template-columns: var(--space-xl) minmax(0, 1fr); column-gap: var(--space-md); align-content: start; padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.how .step::before { content: counter(step); grid-row: span 2; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); font-variant-numeric: tabular-nums; padding-top: var(--space-2xs); }
+.how .step h3 { font-size: var(--text-title); letter-spacing: -0.005em; }
+.how .step p { margin-top: var(--space-xs); color: var(--color-ink-2); max-width: 48ch; }
+
+/* the pinned version, only once the script has taken over (wide, tall, motion allowed) */
+.how--pinned { height: 100svh; padding-block: calc(72px + var(--space-xl)) var(--space-2xl); border-block: 0; }
+.how--pinned .how-stage {
+  height: 100%;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "head head head" "count machine steps" "rail rail rail";
+  column-gap: var(--space-2xl); row-gap: var(--space-lg); align-items: center;
+}
+.how--pinned .how-head { grid-area: head; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-lg); }
+.how--pinned .how-head h2 { font-size: var(--text-2xl); max-width: none; }
+.how--pinned .machine { grid-area: machine; height: 100%; max-height: none; aspect-ratio: auto; justify-self: center; width: min(100%, 480px); }
+.how--pinned .how-count { grid-area: count; display: flex; align-items: baseline; gap: var(--space-sm); margin: 0; align-self: end; font-family: var(--font-display); letter-spacing: var(--tracking-display); }
+.how-count-now { font-variant-numeric: tabular-nums; font-size: clamp(6rem, 10vw, 10rem); line-height: 0.85; }
+.how-count-of { font-variant-numeric: tabular-nums; font-size: var(--text-xl); color: var(--color-muted); }
+.how--pinned .steps { grid-area: steps; display: grid; align-self: end; border-top: 0; }
+/* hidden only once scripting has run and the pin is active */
+.js .how--pinned .step {
+  grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr); border-bottom: 0; padding: 0;
+  opacity: 0; transform: translateX(var(--space-2xl)); visibility: hidden;
+  transition: opacity var(--dur-long) var(--ease-out), transform 700ms var(--ease-out), visibility 0s 700ms;
+}
+.how--pinned .step::before { display: none; }
+.how--pinned .step.is-past { transform: translateX(calc(-1 * var(--space-2xl))); }
+.how--pinned .step.is-active { opacity: 1; transform: none; visibility: visible; transition: opacity var(--dur-long) var(--ease-out) 120ms, transform 700ms var(--ease-out), visibility 0s; }
+.how--pinned .step h3 { font-size: var(--text-2xl); }
+.how--pinned .step p { font-size: var(--text-lead); margin-top: var(--space-sm); }
+.how--pinned .rail { grid-area: rail; display: block; }
+.rail-track { height: 2px; background: var(--color-rule); overflow: hidden; }
+.rail-fill { height: 100%; background: var(--color-ink); transform: scaleX(0); transform-origin: 0 50%; }
+.rail-labels { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: var(--text-sm); color: var(--color-muted); }
+.rail-labels li { transition: color var(--dur-long) var(--ease-out); }
+.rail-labels li.is-on { color: var(--color-ink); }
+@media (min-width: 60rem) {
+  .how:not(.how--pinned) .how-stage { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-3xl); align-items: start; }
+  .how:not(.how--pinned) .how-head { grid-column: 1 / -1; }
+}
+
+/* the cutaway: ink on paper, the leaders in orange, the lamps in their own light */
 .m-shadow { fill: var(--color-paper-3); }
 .m-cabinet { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; }
 .m-inside { fill: var(--color-paper-2); stroke: var(--color-rule); }
 .m-slot, .m-screen, .m-terminal { fill: var(--color-ink); }
-.m-chamber { fill: var(--color-paper-3); stroke: var(--color-ink-2); stroke-dasharray: 4 3; }
+.m-chamber { fill: var(--color-uv-soft); stroke: var(--color-ink-2); stroke-dasharray: 4 3; }
+.m-uv-fill { fill: var(--color-uv); opacity: 0; }
+.m-uv-glow { opacity: 0; } .m-uv-glow circle { fill: var(--color-uv); }
 .m-wall { stroke: var(--color-ink-2); stroke-width: 1.5; }
-.m-lamp { fill: var(--color-paper-hi); stroke: var(--color-ink); stroke-width: 1.5; }
-.m-uv-fill, .m-uv-glow, .m-lamp-on, .m-screen-on, .m-terminal-on { display: none; }
+.m-lamp { fill: var(--color-paper-hi); stroke: var(--color-uv); stroke-width: 1.5; }
+.m-lamp-on { fill: var(--color-paper-hi); opacity: 0; }
+.m-screen-on { fill: var(--color-uv-soft); opacity: 0; }
+.m-terminal-on { fill: var(--color-uv); opacity: 0; }
 .m-guide, .m-tray { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; }
-.m-mat { display: none; }
+.m-mat { fill: var(--color-ink-2); }
 .m-brush-body { fill: var(--color-paper-hi); stroke: var(--color-ink); }
 .m-bristles line { stroke: var(--color-ink-2); }
 .m-axle, .m-roller-body { fill: var(--color-ink); }
 .m-roller-mark { stroke: var(--color-paper); }
-.m-pay path { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; stroke-linecap: round; }
+.m-pay path { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; stroke-linecap: round; opacity: 0; }
 .m-roll-body { fill: var(--color-ink-2); } .m-roll-spiral { fill: none; stroke: var(--color-paper); }
 .m-label line { stroke: var(--color-accent); stroke-width: 1; }
 .m-label circle { fill: var(--color-accent); }
 .m-label text { fill: var(--color-ink-2); font: 500 15px var(--font-body); }
+/* without the animation (no script, reduced motion) the mat waits out of sight */
+@media (prefers-reduced-motion: reduce) { .m-mat { display: none; } }
+html:not(.js) .m-mat { display: none; }
 
 /* fit: the specification as a set, the photograph at 4:5 */
 .set { border-top: var(--rule-hair) solid var(--color-ink); }
@@ -239,7 +295,7 @@ a.wordmark { display: inline-flex; align-items: center; min-height: 44px; }
   :root { --guide-gap: 20px; }
   .front { padding-right: calc(var(--guide-gap) + 5.5rem); }
   .waitlist--full .waitlist-fields { grid-template-columns: minmax(0, 1fr); }
-  .drawing, .row--close .sheet { padding: var(--space-lg); }
+  .row--close .sheet { padding: var(--space-lg); }
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {

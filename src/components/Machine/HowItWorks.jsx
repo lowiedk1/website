@@ -42,7 +42,7 @@ function buildTimeline(root) {
 
 const pad = (n) => String(n).padStart(2, '0');
 
-export default function HowItWorks({ steps }) {
+export default function HowItWorks({ steps, id = 'werking', title = 'Hoe werkt het?', lead = 'Vijf stappen, ongeveer 40 seconden.' }) {
   const root = useRef(null);
   const [step, setStep] = useState(0);
   const [pinned, setPinned] = useState(false);
@@ -87,11 +87,11 @@ export default function HowItWorks({ steps }) {
   }, { scope: root, dependencies: [steps.length] });
 
   return (
-    <section id="werking" className={`how${pinned ? ' how--pinned' : ''}`} ref={root} aria-labelledby="how-title">
+    <section id={id} className={`how${pinned ? ' how--pinned' : ''}`} ref={root} aria-labelledby="how-title">
       <div className="container how-stage">
         <div className="how-head">
-          <h2 id="how-title">Hoe werkt het?</h2>
-          <p className="lead">Vijf stappen, ongeveer 40 seconden.</p>
+          <h2 id="how-title">{title}</h2>
+          <p className="lead">{lead}</p>
         </div>
 
         <p className="how-count" aria-hidden="true">

@@ -34,4 +34,5 @@ Third-party skills the user asked for, copied unchanged with their licences: `ui
 - Product-page photos are sharpened copies (EDSR x4 upscale, denoise, unsharp mask): `product-front.webp` (1152 × 1440, the 4:5 crop of studio-empty.webp), `product-studio.webp`, `product-poster.webp`. The main site keeps the originals.
 - Signature: the front photo `public/media/product-front.webp` with orange redlines at the machine's real outer size. The guide positions (`--m-l/r/t/b` in product.css) are the machine's edges in that exact file: re-measure them if the photo changes.
 - Waiting-list form (`src/product/WaitlistForm.jsx`) posts FormData to `VITE_WAITLIST_ENDPOINT` (e.g. Formspree); without it, it opens a filled-in mailto.
+- The "Binnenin" section reuses `HowItWorks` (props `id`, `title`, `lead`, `steps`) with `PRODUCT.steps`; step 4 carries the UV-C lamp facts. Its Studio styling is in product.css.
 - Check with `node .claude/skills/hallmark/scripts/sloplint.mjs src/product/product.css --genre editorial --render --url http://localhost:5173/product/`.

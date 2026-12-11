@@ -97,8 +97,17 @@ export const PRODUCT = {
   },
   inside: {
     title: 'Twee borstels, vier UV-C-lampen, geen druppel water.',
-    text: 'Beide kanten van de mat gaan langs zachte borstelrollen en door een gesloten UV-C-kamer. UV-C-licht maakt bacteriën en virussen onschadelijk; daarom wordt het ook in ziekenhuizen gebruikt.',
+    lead: 'Scroll mee: zo gaat een mat erdoorheen.',
   },
+  // The product page's scroll animation. Step 4 carries the facts about the lamps:
+  // general UV-C facts only, no figures about this machine's own results.
+  steps: [
+    { title: 'Betalen', text: 'Je lid betaalt contactloos aan de machine, met bankkaart, Apple Pay of Google Pay.' },
+    { title: 'Inschuiven', text: 'De mat gaat rechtop in de opening bovenaan en wordt naar binnen getrokken.' },
+    { title: 'Borstelen', text: 'Twee zachte borstelrollen reinigen beide kanten van de mat tegelijk.' },
+    { title: 'UV-C-licht', text: 'Vier UV-C-lampen belichten beide kanten in een volledig gesloten kamer. Het licht beschadigt het erfelijk materiaal van bacteriën en virussen, zodat ze onschadelijk worden. Gaat de machine open, dan gaan de lampen meteen uit.' },
+    { title: 'Opgerold klaar', text: 'De mat komt droog en opgerold uit de bak onderaan, klaar voor de volgende les.' },
+  ],
   fit: {
     title: 'Past naast je balie.',
     text: 'Een beetje vloer, een stopcontact en wifi. Wij leveren, installeren en onderhouden.',

@@ -1,7 +1,7 @@
 import Faq from '../components/Faq/Faq.jsx';
-import MachineSvg from '../components/Machine/MachineSvg.jsx';
+import HowItWorks from '../components/Machine/HowItWorks.jsx';
 import StudioVideo from '../components/StudioVideo/StudioVideo.jsx';
-import { BRAND, LOGO, CONTACT, STEPS, FAQ, PRODUCT as P, WAITLIST_FORM } from '../content.js';
+import { BRAND, LOGO, CONTACT, FAQ, PRODUCT as P, WAITLIST_FORM } from '../content.js';
 import WaitlistForm from './WaitlistForm.jsx';
 
 // The front view with its real outer dimensions drawn as orange redlines.
@@ -74,11 +74,6 @@ export default function ProductPage() {
             <div className="row-text">
               <h2 id="use-title">{P.use.title}</h2>
               <p>{P.use.text}</p>
-              <ol className="steps">
-                {STEPS.map((s) => (
-                  <li key={s.title}><span className="step-title">{s.title}</span></li>
-                ))}
-              </ol>
             </div>
             <div className="row-proof crop crop--sheet">
               <StudioVideo
@@ -91,18 +86,8 @@ export default function ProductPage() {
           </div>
         </section>
 
-        {/* INSIDE · the cutaway, drawn on a sheet */}
-        <section id="binnenin" className="row" aria-labelledby="inside-title">
-          <div className="container row-grid">
-            <div className="row-text">
-              <h2 id="inside-title">{P.inside.title}</h2>
-              <p>{P.inside.text}</p>
-            </div>
-            <div className="row-proof sheet crop crop--sheet drawing">
-              <MachineSvg />
-            </div>
-          </div>
-        </section>
+        {/* INSIDE · pinned: the mat travels through the cutaway as you scroll */}
+        <HowItWorks id="binnenin" title={P.inside.title} lead={P.inside.lead} steps={P.steps} />
 
         {/* FIT · the specification beside the machine in a real studio */}
         <section id="afmetingen" className="row" aria-labelledby="fit-title">
