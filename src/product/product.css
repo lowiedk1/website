@@ -246,7 +246,9 @@ html:not(.js) .m-mat { display: none; }
 .row--close .sheet { padding: var(--space-xl); }
 .waitlist { display: grid; gap: var(--space-md); }
 .waitlist-fields { display: grid; gap: var(--space-md); }
-.waitlist--full .waitlist-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.waitlist-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.field--studio { grid-column: 1 / -1; }
+.field-optional { font-weight: 400; color: var(--color-muted); }
 .field { display: grid; gap: var(--space-2xs); min-width: 0; }
 .field label { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
 .field input {
@@ -280,7 +282,7 @@ html:not(.js) .m-mat { display: none; }
 }
 @media (max-width: 40rem) {
   :root { --guide-gap: 20px; }
-  .waitlist--full .waitlist-fields { grid-template-columns: minmax(0, 1fr); }
+  .waitlist-fields { grid-template-columns: minmax(0, 1fr); }
   .row--close .sheet { padding: var(--space-lg); }
 }
 @media (prefers-reduced-motion: reduce) {

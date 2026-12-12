@@ -12,8 +12,8 @@ function mailtoFor(data) {
   return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-// The waiting list. `full` adds the name and town fields; the hero keeps two.
-export default function WaitlistForm({ full = false, source }) {
+// The waiting list: studio name and e-mail (required), gsm number (optional).
+export default function WaitlistForm({ source }) {
   const uid = useId();
   const [state, setState] = useState({ status: 'idle', message: '', invalid: {} });
   const id = (k) => `${uid}-${k}`;
@@ -22,12 +22,13 @@ export default function WaitlistForm({ full = false, source }) {
     e.preventDefault();
     const form = e.currentTarget;
     const invalid = {};
-    for (const key of ['studio', 'email']) {
+    for (const key of ['studio', 'email', 'phone']) {
       if (!form.elements[key].checkValidity()) invalid[key] = true;
     }
-    if (Object.keys(invalid).length) {
-      setState({ status: 'error', message: invalid.studio ? T.errors.studio : T.errors.email, invalid });
-      form.elements[invalid.studio ? 'studio' : 'email'].focus();
+    const first = ['studio', 'email', 'phone'].find((key) => invalid[key]);
+    if (first) {
+      setState({ status: 'error', message: T.errors[first], invalid });
+      form.elements[first].focus();
       return;
     }
 
@@ -51,8 +52,11 @@ export default function WaitlistForm({ full = false, source }) {
 
   const busy = state.status === 'busy';
   const field = (key, type, opts = {}) => (
-    <div className="field">
-      <label htmlFor={id(key)}>{T.fields[key]}</label>
+    <div className={`field field--${key}`}>
+      <label htmlFor={id(key)}>
+        {T.fields[key]}
+        {!opts.required && <span className="field-optional"> ({T.optional})</span>}
+      </label>
       <input
         id={id(key)}
         name={key}
@@ -65,13 +69,12 @@ export default function WaitlistForm({ full = false, source }) {
   );
 
   return (
-    <form className={`waitlist${full ? ' waitlist--full' : ''}`} onSubmit={onSubmit} noValidate>
+    <form className="waitlist" onSubmit={onSubmit} noValidate>
       <input type="hidden" name="bron" value={source} />
       <div className="waitlist-fields">
-        {full && field('name', 'text', { autoComplete: 'name' })}
         {field('studio', 'text', { autoComplete: 'organization', required: true })}
-        {full && field('city', 'text', { autoComplete: 'address-level2' })}
         {field('email', 'email', { autoComplete: 'email', required: true })}
+        {field('phone', 'tel', { autoComplete: 'tel', inputMode: 'tel', pattern: '\\+?[0-9 ]{9,}' })}
       </div>
       <button className="btn btn--primary" type="submit" disabled={busy} aria-busy={busy ? 'true' : undefined}>
         {busy ? T.busy : T.action}

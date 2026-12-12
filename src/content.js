@@ -131,14 +131,15 @@ export const WAITLIST_FORM = {
   action: 'Zet me op de wachtlijst',
   busy: 'Even geduld…',
   fields: {
-    name: 'Je naam',
     studio: 'Naam van je studio',
-    city: 'Gemeente',
     email: 'E-mailadres',
+    phone: 'Gsm-nummer',
   },
+  optional: 'optioneel',
   errors: {
     studio: 'Vul de naam van je studio in.',
     email: 'Dit e-mailadres lijkt onvolledig. Schrijf het als naam@voorbeeld.be.',
+    phone: 'Dit gsm-nummer lijkt onvolledig. Schrijf het als 0470 12 34 56 of +32 470 12 34 56.',
   },
   sent: 'Bedankt. Je staat op de wachtlijst; we mailen je op ',
   mail: 'Je mailprogramma opent met je gegevens erin. Verstuur die mail om je in te schrijven.',
