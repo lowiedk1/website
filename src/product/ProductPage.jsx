@@ -58,7 +58,7 @@ export default function ProductPage() {
               <p className="lead">{P.lead}</p>
               <div className="sheet crop hero-form">
                 <h2 className="visually-hidden">{WAITLIST_FORM.title}</h2>
-                <WaitlistForm source="productpagina, bovenaan" />
+                <WaitlistForm source="productpagina, bovenaan" note={P.close.text} />
               </div>
             </div>
             <FrontView />

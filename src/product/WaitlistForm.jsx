@@ -14,7 +14,7 @@ function mailtoFor(data) {
 }
 
 // The waiting list: studio name and e-mail (required), gsm number (optional).
-export default function WaitlistForm({ source }) {
+export default function WaitlistForm({ source, note = T.note }) {
   const uid = useId();
   const [state, setState] = useState({ status: 'idle', message: '', invalid: {} });
   const id = (k) => `${uid}-${k}`;
@@ -82,7 +82,7 @@ export default function WaitlistForm({ source }) {
         {busy ? T.busy : T.action}
       </button>
       <p className={`waitlist-help is-${state.status}`} id={id('help')} aria-live="polite">
-        {state.message || T.note}
+        {state.message || note}
       </p>
     </form>
   );
