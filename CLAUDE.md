@@ -27,12 +27,14 @@ Third-party skills the user asked for, copied unchanged with their licences: `ui
 - Hallmark and Unslop restyle a whole page: run them on this site only when the user asks for them by name. The content rules above still win over their defaults.
 - The `astryx` skill needs its CLI: `npm i -g @astryxdesign/cli` (not installed by default in cloud sessions).
 
-# Product page (/product/, Dec 2026)
+# Product page: the live site (Dec 2026)
 
-- A second Vite entry (`product/index.html`, `src/product/`), next to the main site, which stays as it is. The main site as of 9 Dec 2026 is also kept on the branch `archief/website-v1`.
+- The user decided to go live with the product page only (12 Dec 2026). It is the site root: `index.html` -> `src/product/main.jsx`. The earlier full website is no longer built or deployed: its HTML is in `archief/website.html` and its code (`src/App.jsx`, `src/main.jsx`, `src/index.css`) stays in the repo; it is also kept on the branch `archief/website-v1`. `vercel.json` redirects the old `/product/` address to `/`.
+- The product page must not link to the old website.
 - Hallmark build, theme Studio (cool proof paper with a dot grid, Hedvig Letters Serif over Geist, one orange for the action and the construction lines). Own `tokens.css`/`base.css` in `src/product/`; don't mix them with the main site's.
-- Product-page photos are sharpened copies (EDSR x4 upscale, denoise, unsharp mask): `product-front.webp` (1152 × 1440, the 4:5 crop of studio-empty.webp), `product-studio-wide.webp` (2880 × 2311, the lower band of studio-photo.webp, full width with no text), `product-poster.webp`. The main site keeps the originals.
-- Signature: the front photo `public/media/product-front.webp` with orange redlines at the machine's real outer size. The guide positions (`--m-l/r/t/b` in product.css) are the machine's edges in that exact file: re-measure them if the photo changes.
-- Waiting-list form (`src/product/WaitlistForm.jsx`) posts FormData to `VITE_WAITLIST_ENDPOINT` (e.g. Formspree); without it, it opens a filled-in mailto.
+- Photos are sharpened copies (EDSR x4 upscale, denoise, unsharp mask): `product-hero.webp` (1152 × 1440, a 4:5 crop of the user's photo of the machine with a turquoise mat in a pilates studio; the user prefers it to the old front view), `product-studio-wide.webp` (2880 × 2311, the lower band of studio-photo.webp, full width with no text), `product-poster.webp`.
+- Signature: the hero photo with the machine's real width (ca. 85 cm) as an orange redline. The guide positions (`--m-l/r/t` in product.css) are the machine's edges in that exact file: re-measure them if the photo changes. The machine's foot is out of frame, so height and depth are in the caption.
+- Waiting-list form (`src/product/WaitlistForm.jsx`, studio name + e-mail) posts FormData to `VITE_WAITLIST_ENDPOINT` (e.g. Formspree); without it, it opens a filled-in mailto.
 - The "Binnenin" section reuses `HowItWorks` (props `id`, `title`, `lead`, `steps`) with `PRODUCT.steps`; step 4 carries the UV-C lamp facts. Its Studio styling is in product.css.
-- Check with `node .claude/skills/hallmark/scripts/sloplint.mjs src/product/product.css --genre editorial --render --url http://localhost:5173/product/`.
+- Footer: the mast (big wordmark, links, `FOOTER_NOTE` with the three founders), as on the old site.
+- Check with `node .claude/skills/hallmark/scripts/sloplint.mjs src/product/product.css --genre editorial --render --url http://localhost:5173/`.

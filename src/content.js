@@ -87,9 +87,8 @@ export const PRODUCT = {
   // Front view. Real outer dimensions; the depth is named in the caption.
   front: {
     width: 'ca. 85 cm',
-    height: 'ca. 115 cm',
-    caption: 'Vooraanzicht. 61 cm diep, past op een gewoon stopcontact.',
-    alt: 'De StudioMat-machine van voren, in een lege, zonnige yogastudio.',
+    caption: 'Ca. 115 cm hoog en 61 cm diep. Werkt op een gewoon stopcontact.',
+    alt: 'De StudioMat-machine met een turquoise yogamat erin, in een lichte pilatesstudio met reformers bij de ramen.',
   },
   use: {
     title: 'Inschuiven na de les. Opgerold weer mee.',

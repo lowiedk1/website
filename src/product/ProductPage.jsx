@@ -4,15 +4,16 @@ import StudioVideo from '../components/StudioVideo/StudioVideo.jsx';
 import { LOGO, CONTACT, FAQ, FOOTER_NOTE, PRODUCT as P, WAITLIST_FORM } from '../content.js';
 import WaitlistForm from './WaitlistForm.jsx';
 
-// The front view with its real outer dimensions drawn as orange redlines.
-// The guide positions are the machine's edges in product-front.webp (1152 x 1440, upscaled 2x from the video frame).
+// The machine in a studio, its real width drawn as an orange redline.
+// The guide positions are the machine's edges in product-hero.webp (1152 x 1440, a 4:5 crop upscaled from the owner's photo).
+// Its foot falls outside the frame, so only the width is drawn; the height and depth are in the caption.
 function FrontView() {
   return (
     <figure className="front">
       <div className="front-sheet crop crop--sheet">
         <img
           className="front-photo"
-          src="/media/product-front.webp"
+          src="/media/product-hero.webp"
           width="1152"
           height="1440"
           alt={P.front.alt}
@@ -22,13 +23,10 @@ function FrontView() {
           <span className="ext ext--v ext--l" />
           <span className="ext ext--v ext--r" />
           <span className="dim dim--w"><span className="readout">{P.front.width}</span></span>
-          <span className="ext ext--h ext--t" />
-          <span className="ext ext--h ext--b" />
-          <span className="dim dim--h"><span className="readout">{P.front.height}</span></span>
         </div>
       </div>
       <figcaption className="caption">
-        <span className="visually-hidden">Buitenmaten: breedte {P.front.width}, hoogte {P.front.height}. </span>
+        <span className="visually-hidden">Breedte {P.front.width}. </span>
         {P.front.caption}
       </figcaption>
     </figure>
@@ -133,7 +131,6 @@ export default function ProductPage() {
               <li><a href="#binnenin">Binnenin</a></li>
               <li><a href="#vragen">Vragen</a></li>
               <li><a href="#wachtlijst">Wachtlijst</a></li>
-              <li><a href="/">Website</a></li>
             </ul>
             <p className="footer-note">{FOOTER_NOTE}</p>
           </div>

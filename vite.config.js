@@ -1,17 +1,9 @@
-import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-// Two pages: the full website (/) and the product page (/product/).
+// The live site is the product page (index.html, src/product/). The earlier full
+// website is kept in archief/website.html and src/App.jsx but is not built.
 export default defineConfig({
   plugins: [react()],
-  build: {
-    rollupOptions: {
-      input: {
-        main: resolve(import.meta.dirname, 'index.html'),
-        product: resolve(import.meta.dirname, 'product/index.html'),
-      },
-    },
-  },
 })

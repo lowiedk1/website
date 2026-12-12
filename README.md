@@ -9,21 +9,22 @@ npm install
 npm run dev
 ```
 
-Open daarna de link die verschijnt (meestal http://localhost:5173).
+Open daarna de link die verschijnt (meestal http://localhost:5173): dat is de productpagina.
 
 ## Structuur
 
-- `src/App.jsx`: de pagina
+- `src/App.jsx`: de vroegere volledige website (niet meer gebouwd)
 - `src/index.css`: de stijl
 - `src/components/SmoothScroll/`: Lenis + GSAP ScrollTrigger gekoppeld
 - `src/components/SplitText/`, `src/components/AnimatedContent/`: React Bits-componenten
 
 ## Productpagina
 
-Naast de volledige website staat een aparte productpagina op `/product/` (lokaal: http://localhost:5173/product/).
+De site is nu alleen de productpagina (op `/`).
 
-- `product/index.html`: de HTML van die pagina
-- `src/product/`: de pagina, het wachtlijstformulier en de eigen stijl (thema Studio)
-- De teksten staan in `src/content.js` onder `PRODUCT` en `WAITLIST_FORM`
+- `index.html`: de HTML van de pagina
+- `src/product/`: de pagina, het wachtlijstformulier en de stijl (thema Studio)
+- De teksten staan in `src/content.js` onder `PRODUCT`, `WAITLIST_FORM` en `FOOTER_NOTE`
+- De vroegere volledige website wordt niet meer gebouwd: zie `archief/website.html` en de branch `archief/website-v1`
 
 Het wachtlijstformulier stuurt naar de URL in `VITE_WAITLIST_ENDPOINT` (zie `.env.example`). Zolang die leeg is, opent het formulier een ingevulde e-mail.

@@ -1,5 +1,5 @@
 /* Hallmark · shape: Split Studio · genre: editorial · theme: Studio (deal 1/3, seed high-end-creative-product-studiomat-59f1·784a32e0·2026-12-11·r0) · job: buy (a waiting list for a product not yet on sale; buy anatomy, the sign-up action in the hero) · draw: c6276a
- * hero: Counter · nav: slab · footer: mast (by request, as on the main site; was index columns) · imagery: photographs (the owner's renders of the machine in a studio, the video) and the product as a labelled cutaway · signature: the machine's front view drawn to its real outer dimensions with orange redlines
+ * hero: Counter · nav: slab · footer: mast (by request, as on the main site; was index columns) · imagery: photographs (the owner's renders of the machine in a studio, the video) and the product as a labelled cutaway · signature: the machine in a studio with its real width drawn as an orange redline
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, the guides sit on fixed photo coordinates, so the front view keeps one fixed 4:5 crop at every width */
 /* Hallmark · swap · draw asked for pricing with a period switch and a code sample (sign-up anatomy); pricing stays off the page until the owner allows it and there is no code, so the rows are use, inside (pinned, the mat scrolled through the cutaway, as on the main site), fit and questions from the buy anatomy */
@@ -90,34 +90,29 @@ a.wordmark { display: inline-flex; align-items: center; min-height: 44px; }
 .front { animation: rise var(--dur-long) var(--ease-out) 80ms both; }
 
 /* ---------- the signature: the front view with its redlines ---------- */
-.front { margin: 0; padding: calc(var(--guide-gap) + var(--space-lg)) calc(var(--guide-gap) + 7.5rem) 0 0; justify-self: center; width: 100%; max-width: 38rem; }
+.front { margin: 0; padding: calc(var(--guide-gap) + var(--space-lg)) 0 0; justify-self: center; width: 100%; max-width: 31rem; }
 .front-sheet { position: relative; }
 .front-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); }
 .guides { position: absolute; inset: 0; pointer-events: none;
-  /* the machine's edges in the 1152 x 1440 photograph */
-  --m-l: 22.6%; --m-r: 77.3%; --m-t: 39.9%; --m-b: 96.8%;
+  /* the machine's edges in product-hero.webp (1152 x 1440) */
+  --m-l: 20.6%; --m-r: 79.4%; --m-t: 43.2%;
 }
 .ext, .dim { position: absolute; background: var(--color-accent); }
 .ext--v { width: var(--rule-hair); top: calc(-1 * var(--guide-gap) - 8px); height: calc(var(--m-t) + var(--guide-gap) + 8px); transform-origin: bottom; opacity: 0.8; }
 .ext--l { left: var(--m-l); } .ext--r { left: var(--m-r); }
-.ext--h { height: var(--rule-hair); left: var(--m-r); width: calc(100% - var(--m-r) + var(--guide-gap) + 8px); transform-origin: left; opacity: 0.8; }
-.ext--t { top: var(--m-t); } .ext--b { top: var(--m-b); }
 .dim--w { top: calc(-1 * var(--guide-gap)); left: var(--m-l); width: calc(var(--m-r) - var(--m-l)); height: var(--rule-hair); transform-origin: center; }
-.dim--h { left: calc(100% + var(--guide-gap)); top: var(--m-t); height: calc(var(--m-b) - var(--m-t)); width: var(--rule-hair); transform-origin: center; }
 /* arrowless ticks: a short slash at each end, as on a drawing */
 .dim::before, .dim::after { content: ""; position: absolute; width: 9px; height: var(--rule-hair); background: var(--color-accent); }
 .dim--w::before { left: -4px; top: 0; transform: rotate(-45deg); } .dim--w::after { right: -4px; top: 0; transform: rotate(-45deg); }
-.dim--h::before { top: -1px; left: -4px; transform: rotate(-45deg); } .dim--h::after { bottom: -1px; left: -4px; transform: rotate(-45deg); }
 .readout { position: absolute; font: 500 var(--text-sm)/1 var(--font-body); color: var(--color-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; background: var(--color-paper); padding: var(--space-2xs) var(--space-xs); }
 .dim--w .readout { left: 50%; top: 0; transform: translate(-50%, -50%); }
-.dim--h .readout { left: var(--space-sm); top: 50%; transform: translateY(-50%); }
 .caption { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); max-width: 44ch; }
 
 /* the guides draw in once along their length */
 @keyframes draw-x { from { transform: scaleX(0); } }
 @keyframes draw-y { from { transform: scaleY(0); } }
-.ext--v, .dim--h { animation: draw-y 700ms var(--ease-out) both; }
-.ext--h, .dim--w { animation: draw-x 700ms var(--ease-out) both; }
+.ext--v { animation: draw-y 700ms var(--ease-out) both; }
+.dim--w { animation: draw-x 700ms var(--ease-out) both; }
 .ext { animation-delay: 350ms; } .dim { animation-delay: 600ms; }
 @keyframes fade { from { opacity: 0; } }
 .readout { animation: fade var(--dur-long) var(--ease-out) 1000ms both; }
@@ -281,11 +276,10 @@ html:not(.js) .m-mat { display: none; }
   .slab-row > .btn { margin-left: auto; }
   .hero { padding-block: var(--space-xl) var(--space-3xl); }
   .hero-grid, .row-grid, .row--lead .row-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .front { max-width: 32rem; padding-right: calc(var(--guide-gap) + 6.5rem); }
+  .front { max-width: 32rem; }
 }
 @media (max-width: 40rem) {
   :root { --guide-gap: 20px; }
-  .front { padding-right: calc(var(--guide-gap) + 5.5rem); }
   .waitlist--full .waitlist-fields { grid-template-columns: minmax(0, 1fr); }
   .row--close .sheet { padding: var(--space-lg); }
 }
