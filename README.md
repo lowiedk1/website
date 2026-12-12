@@ -27,4 +27,4 @@ De site is nu alleen de productpagina (op `/`).
 - De teksten staan in `src/content.js` onder `PRODUCT`, `WAITLIST_FORM` en `FOOTER_NOTE`
 - De vroegere volledige website wordt niet meer gebouwd: zie `archief/website.html` en de branch `archief/website-v1`
 
-Het wachtlijstformulier stuurt naar de URL in `VITE_WAITLIST_ENDPOINT` (zie `.env.example`). Zolang die leeg is, opent het formulier een ingevulde e-mail.
+Het wachtlijstformulier stuurt naar Formspree (`https://formspree.io/f/xdezeblj`); inschrijvingen staan op formspree.io onder Submissions. `VITE_WAITLIST_ENDPOINT` (zie `.env.example`) overschrijft die URL.

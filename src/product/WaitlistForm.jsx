@@ -1,7 +1,8 @@
 import { useId, useState } from 'react';
 import { BRAND, CONTACT, WAITLIST_FORM as T } from '../content.js';
 
-const ENDPOINT = import.meta.env.VITE_WAITLIST_ENDPOINT || '';
+// Sign-ups go to Formspree (the user's form "Wachtlijst StudioMat"); an env value overrides it.
+const ENDPOINT = import.meta.env.VITE_WAITLIST_ENDPOINT || 'https://formspree.io/f/xdezeblj';
 
 // Builds a filled-in e-mail when no form service is connected yet.
 function mailtoFor(data) {
@@ -71,6 +72,7 @@ export default function WaitlistForm({ source }) {
   return (
     <form className="waitlist" onSubmit={onSubmit} noValidate>
       <input type="hidden" name="bron" value={source} />
+      <input type="hidden" name="_subject" value={`Wachtlijst ${BRAND}`} />
       <div className="waitlist-fields">
         {field('studio', 'text', { autoComplete: 'organization', required: true })}
         {field('email', 'email', { autoComplete: 'email', required: true })}
