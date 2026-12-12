@@ -1,7 +1,7 @@
 import Faq from '../components/Faq/Faq.jsx';
 import HowItWorks from '../components/Machine/HowItWorks.jsx';
 import StudioVideo from '../components/StudioVideo/StudioVideo.jsx';
-import { LOGO, CONTACT, FAQ, FOOTER_NOTE, PRODUCT as P, WAITLIST_FORM } from '../content.js';
+import { LOGO, CONTACT, PRODUCT_FAQ, FOOTER_NOTE, PRODUCT as P, WAITLIST_FORM } from '../content.js';
 import WaitlistForm from './WaitlistForm.jsx';
 
 // The machine in a studio, its real width drawn as an orange redline.
@@ -102,7 +102,7 @@ export default function ProductPage() {
               </p>
             </div>
             <div className="row-proof set">
-              <Faq items={FAQ} initial={-1} />
+              <Faq items={PRODUCT_FAQ} initial={-1} />
             </div>
           </div>
         </section>

@@ -117,6 +117,9 @@ export const PRODUCT = {
   },
 };
 
+// The product page's questions: the shared FAQ without the mat-size question (removed at the user's request).
+export const PRODUCT_FAQ = FAQ.filter((item) => item.q !== 'Welke matten passen erin?');
+
 // The waiting-list form. Posts to VITE_WAITLIST_ENDPOINT (e.g. a Formspree
 // form URL) when it is set; without it the form opens a filled-in e-mail.
 // The footer note under the mast (same words as the main site's footer).
