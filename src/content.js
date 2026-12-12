@@ -7,7 +7,7 @@ export const LOGO = 'StudioMat.';
 export const CONTACT = {
   name: 'Lowie de Keyser',
   city: 'Gent',
-  email: 'lowiedk04@gmail.com',
+  email: 'studiomat.official@gmail.com',
   phone: '+32 499 26 61 06',
   phoneHref: '+32499266106',
 };
